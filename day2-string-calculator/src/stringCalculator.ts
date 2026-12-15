@@ -12,8 +12,7 @@ export function add(numbers: string): number {
     throw new Error(`negatives not allowed: ${negatives.join(',')}`)
   }
   var sum=0
-  for(var i=0;i<result.length;i++){
-    var x=result[i]
+  for(const x of result){
     if(x<=1000){
         sum+=x
     }
