@@ -3,5 +3,9 @@ export function add(numbers: string): number {
   if(result.length==1){
     return Number(numbers)
   }
-  return Number(result[0])+Number(result[1])
+  var sum=0
+  for(var i=0;i<result.length;i++){
+    sum+=Number(result[i])
+  }
+  return sum
 }
