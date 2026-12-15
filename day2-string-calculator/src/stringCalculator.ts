@@ -1,5 +1,12 @@
 export function add(numbers: string): number {
-  var result=numbers.replace('\n',',').split(',')
+    var delimiter=','
+
+  if (numbers.startsWith('//')) {
+  const split = numbers.split('\n');
+  delimiter = split[0].substring(2);   
+  numbers = split[split.length - 1];   
+}
+  var result=numbers.replace('\n',delimiter).split(delimiter)
   if(result.length==1){
     return Number(numbers)
   }
