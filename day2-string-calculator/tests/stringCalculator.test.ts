@@ -29,5 +29,5 @@ test('support custom delimiter',()=>{
 })
 
 test('throw error for negative number',()=>{
-    expect(add('1,5,-3,2')).toThrow()
+    expect(()=>add('1,5,-3,2')).toThrow(SyntaxError)
 })

@@ -12,7 +12,11 @@ export function add(numbers: string): number {
   }
   var sum=0
   for(var i=0;i<result.length;i++){
-    sum+=Number(result[i])
+    var x=Number(result[i])
+    if(x<0){
+        throw new SyntaxError()
+    }
+    sum+=x
   }
   return sum
 }
