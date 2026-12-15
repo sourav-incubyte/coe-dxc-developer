@@ -52,3 +52,8 @@ test('throw error for single negative number',()=>{
 test('show all negative numbers in error message',()=>{
     expect(()=>add('1,-2,3,-4')).toThrow('negatives not allowed: -2,-4')
 })
+
+
+test('Add numbers separated by multiple line separators',()=>{
+    expect(add('1\n2,3\n4')).toBe(10)
+})
