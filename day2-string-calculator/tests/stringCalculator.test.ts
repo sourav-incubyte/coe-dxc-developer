@@ -20,3 +20,6 @@ test('return sum of multiple numbers separated by comma',()=>{
     expect(add('1,5,3')).toBe(9)
 })
 
+test('add numbers separated by newlines',()=>{
+    expect(add('1\n5,3')).toBe(9)
+})
