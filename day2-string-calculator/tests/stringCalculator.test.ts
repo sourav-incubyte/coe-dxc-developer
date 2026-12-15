@@ -16,3 +16,7 @@ test('return sum of two numbers separated by comma',()=>{
     expect(add('1,5')).toBe(6)
 })
 
+test('return sum of multiple numbers separated by comma',()=>{
+    expect(add('1,5,3')).toBe(9)
+})
+
