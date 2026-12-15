@@ -12,3 +12,7 @@ test('return number for single input',()=>{
 })
 
 
+test('return sum of two numbers separated by comma',()=>{
+    expect(add('1,5')).toBe(6)
+})
+
