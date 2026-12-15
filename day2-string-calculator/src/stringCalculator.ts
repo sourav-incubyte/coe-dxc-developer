@@ -7,9 +7,6 @@ export function add(numbers: string): number {
   numbers = split[split.length - 1];   
 }
   var result=numbers.replace('\n',delimiter).split(delimiter)
-  if(result.length==1){
-    return Number(numbers)
-  }
   var sum=0
   for(var i=0;i<result.length;i++){
     var x=Number(result[i])
