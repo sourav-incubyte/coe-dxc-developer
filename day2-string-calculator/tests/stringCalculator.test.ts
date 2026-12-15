@@ -44,3 +44,7 @@ test('2,1000 should equal 1002',()=>{
     expect(add('1000,2')).toBe(1002)
 })
 
+
+test('throw error for single negative number',()=>{
+    expect(()=>add('-5')).toThrow('negatives not allowed: -5')
+})
