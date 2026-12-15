@@ -48,3 +48,7 @@ test('2,1000 should equal 1002',()=>{
 test('throw error for single negative number',()=>{
     expect(()=>add('-5')).toThrow('negatives not allowed: -5')
 })
+
+test('show all negative numbers in error message',()=>{
+    expect(()=>add('1,-2,3,-4')).toThrow('negatives not allowed: -2,-4')
+})
