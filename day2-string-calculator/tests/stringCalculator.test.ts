@@ -23,3 +23,7 @@ test('return sum of multiple numbers separated by comma',()=>{
 test('add numbers separated by newlines',()=>{
     expect(add('1\n5,3')).toBe(9)
 })
+
+test('support custom delimiter',()=>{
+    expect(add('//;\n1;2')).toBe(3)
+})
