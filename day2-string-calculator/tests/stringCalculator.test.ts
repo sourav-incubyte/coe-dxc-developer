@@ -31,3 +31,7 @@ test('support custom delimiter',()=>{
 test('throw error for negative number',()=>{
     expect(()=>add('1,5,-3,2')).toThrow(SyntaxError)
 })
+
+test('ignore number greater than 1000',()=>{
+    expect(()=>add('1,5,1001,2')).toBe(8)
+})
