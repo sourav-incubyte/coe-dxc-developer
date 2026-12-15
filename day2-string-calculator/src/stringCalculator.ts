@@ -16,7 +16,7 @@ export function add(numbers: string): number {
     if(x<0){
         throw new SyntaxError()
     }
-    if(x<1000){
+    if(x<=1000){
         sum+=x
     }
   }

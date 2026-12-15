@@ -40,7 +40,7 @@ test('ignore number greater than 1000',()=>{
     expect(add('1001,2')).toBe(2)
 })
 
-test('ignore number greater than 1000',()=>{
+test('2,1000 should equal 1002',()=>{
     expect(add('1000,2')).toBe(1002)
 })
 
