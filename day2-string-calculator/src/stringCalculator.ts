@@ -1,5 +1,5 @@
 export function add(numbers: string): number {
-  var result=numbers.split(',')
+  var result=numbers.replace('\n',',').split(',')
   if(result.length==1){
     return Number(numbers)
   }
