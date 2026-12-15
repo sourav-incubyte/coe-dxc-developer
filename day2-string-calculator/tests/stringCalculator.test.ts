@@ -27,3 +27,7 @@ test('add numbers separated by newlines',()=>{
 test('support custom delimiter',()=>{
     expect(add('//;\n1;2')).toBe(3)
 })
+
+test('throw error for negative number',()=>{
+    expect(add('1,5,-3,2')).toThrow()
+})
