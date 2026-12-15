@@ -14,7 +14,7 @@ export function add(numbers: string): number {
   for(var i=0;i<result.length;i++){
     var x=Number(result[i])
     if(x<0){
-        throw new SyntaxError()
+        throw new Error(`negatives not allowed: ${x}`)
     }
     if(x<=1000){
         sum+=x
