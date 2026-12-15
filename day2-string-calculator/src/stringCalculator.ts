@@ -6,7 +6,7 @@ export function add(numbers: string): number {
   delimiter = split[0].substring(2);   
   numbers = split[split.length - 1];   
 }
-  var result=numbers.replace('\n',delimiter).split(delimiter).map(Number)
+  var result=numbers.replaceAll('\n',delimiter).split(delimiter).map(Number)
   var negatives=result.filter(n=>n<0)
   if(negatives.length>0){
     throw new Error(`negatives not allowed: ${negatives.join(',')}`)
