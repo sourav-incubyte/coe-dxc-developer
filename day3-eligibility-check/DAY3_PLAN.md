@@ -58,8 +58,8 @@ Start with the caller's view: `checkEligibility('M123')` returns `covered`. Writ
 - [x] Red, then green, then commit each.
 
 ### Step 2 – Not covered member
-- [ ] Test that a member the payer says isn't covered returns `not covered`.
-- [ ] Red, then green, then commit.
+- [x] Test that a member the payer says isn't covered returns `not covered`.
+- [x] Red, then green, then commit.
 
 ### Step 3 – Unknown member ID
 - [ ] Decide the behaviour first: return `not covered` or throw a clear error? Write the test for that decision.
