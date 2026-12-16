@@ -12,6 +12,10 @@ export async function check(memberId: string, payer: PayerClient): Promise<strin
         setTimeout(()=>reject(new Error('Payer timed out')), 2000)
     })
     return Promise.race([payer.isCovered(memberId), timeout]).then((v)=>{
+        // The network can send anything (e.g. an HTML error page), so check it is a real boolean
+        if(typeof v !== 'boolean'){
+            throw new Error('Invalid payer response')
+        }
         if(v==false){
             return 'not covered'
         }else{
