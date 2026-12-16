@@ -12,12 +12,12 @@ test('returns covered for a member the payer covers',async ()=>{
     expect(await check('M123', payer)).toBe('covered')
 })
 
-test('returns not covered for a member the payer doesn\'t covers',async ()=>{
+test('returns not covered for a member the payer does not cover',async ()=>{
     const payer = new FakePayerClient(['M123'])
     expect(await check('M124', payer)).toBe('not covered')
 })
 
-test('Throws an error for an empty ID',async ()=>{
+test('throws an error for an empty ID',async ()=>{
     const payer = new FakePayerClient(['M123'])
     await expect(check('', payer)).rejects.toThrow('Empty Id')
 })
