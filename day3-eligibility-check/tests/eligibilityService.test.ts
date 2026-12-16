@@ -1,4 +1,4 @@
-import { expect,test } from 'vitest'
+import { expect,test,vi } from 'vitest'
 import { check } from '../src/eligibilityService'
 import { FakePayerClient } from './fakePayerClient'
 
@@ -19,4 +19,11 @@ test('Throws an error for an empty ID',async ()=>{
 test('throws an error for a badly formatted ID',async ()=>{
     const payer = new FakePayerClient(['M123'])
     await expect(check('abc', payer)).rejects.toThrow('Invalid Id')
+})
+
+test('does not call the payer for an invalid ID',async ()=>{
+    const payer = new FakePayerClient(['M123'])
+    const isCoveredSpy = vi.spyOn(payer, 'isCovered')
+    await expect(check('abc', payer)).rejects.toThrow('Invalid Id')
+    expect(isCoveredSpy).not.toHaveBeenCalled()
 })
