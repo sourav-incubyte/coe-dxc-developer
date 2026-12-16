@@ -27,3 +27,15 @@ test('does not call the payer for an invalid ID',async ()=>{
     await expect(check('abc', payer)).rejects.toThrow('Invalid Id')
     expect(isCoveredSpy).not.toHaveBeenCalled()
 })
+
+test('calls the payer once with the member ID',async ()=>{
+    // A mock payer: isCovered is a mock function that records its calls
+    // and resolves to true (like Mockito's thenAnswer((_) async => true))
+    const payer = { isCovered: vi.fn().mockResolvedValue(true) }
+
+    await check('M123', payer)
+
+    // Mock assertions check HOW the payer was used (like Mockito's verify)
+    expect(payer.isCovered).toHaveBeenCalledWith('M123')
+    expect(payer.isCovered).toHaveBeenCalledTimes(1)
+})
