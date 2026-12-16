@@ -55,3 +55,13 @@ test('throws an error when the payer takes longer than 2 seconds',async ()=>{
 
     await assertion
 })
+
+test('returns covered when the payer answers just within 2 seconds',async ()=>{
+    vi.useFakeTimers()
+    const payer = new SlowPayerClient(1500)
+
+    const result = check('M123', payer)
+    await vi.advanceTimersByTimeAsync(1500)
+
+    expect(await result).toBe('covered')
+})
