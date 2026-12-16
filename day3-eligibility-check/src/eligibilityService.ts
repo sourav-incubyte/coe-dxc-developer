@@ -1,7 +1,7 @@
 import type { PayerClient } from './payerClient'
 
 export async function check(memberId: string, payer: PayerClient): Promise<string> {
-    if(memberId==''||memberId==null){
+    if(memberId==''){
         throw new Error('Empty Id')
     }
     if(!/^M\d+$/.test(memberId)){
