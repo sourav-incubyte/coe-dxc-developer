@@ -7,7 +7,11 @@ export async function check(memberId: string, payer: PayerClient): Promise<strin
     if(!/^M\d+$/.test(memberId)){
         throw new Error('Invalid Id')
     }
-    return payer.isCovered(memberId).then((v)=>{
+    // Rejects after 2 seconds; whichever of the payer and the timeout finishes first wins
+    const timeout = new Promise<never>((_, reject)=>{
+        setTimeout(()=>reject(new Error('Payer timed out')), 2000)
+    })
+    return Promise.race([payer.isCovered(memberId), timeout]).then((v)=>{
         if(v==false){
             return 'not covered'
         }else{
