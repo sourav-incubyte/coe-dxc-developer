@@ -1,6 +1,11 @@
-import { expect,test,vi } from 'vitest'
+import { afterEach,expect,test,vi } from 'vitest'
 import { check } from '../src/eligibilityService'
 import { FakePayerClient } from './fakePayerClient'
+import { SlowPayerClient } from './slowPayerClient'
+
+afterEach(()=>{
+    vi.useRealTimers()
+})
 
 test('returns covered for a member the payer covers',async ()=>{
     const payer = new FakePayerClient(['M123'])
@@ -38,4 +43,15 @@ test('calls the payer once with the member ID',async ()=>{
     // Mock assertions check HOW the payer was used (like Mockito's verify)
     expect(payer.isCovered).toHaveBeenCalledWith('M123')
     expect(payer.isCovered).toHaveBeenCalledTimes(1)
+})
+
+test('throws an error when the payer takes longer than 2 seconds',async ()=>{
+    vi.useFakeTimers()
+    const payer = new SlowPayerClient(10_000)
+
+    const result = check('M123', payer)
+    const assertion = expect(result).rejects.toThrow('Payer timed out')
+    await vi.advanceTimersByTimeAsync(2000)
+
+    await assertion
 })
