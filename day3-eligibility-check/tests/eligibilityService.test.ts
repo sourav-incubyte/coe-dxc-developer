@@ -65,3 +65,10 @@ test('returns covered when the payer answers just within 2 seconds',async ()=>{
 
     expect(await result).toBe('covered')
 })
+
+test('throws an error when the payer returns an error page',async ()=>{
+    // A stub: isCovered resolves with an HTML error page instead of true/false
+    const payer = { isCovered: vi.fn().mockResolvedValue('<html>500 Internal Server Error</html>') }
+
+    await expect(check('M123', payer)).rejects.toThrow('Invalid payer response')
+})
