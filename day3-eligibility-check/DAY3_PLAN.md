@@ -62,31 +62,31 @@ Start with the caller's view: `checkEligibility('M123')` returns `covered`. Writ
 - [x] Red, then green, then commit.
 
 ### Step 3 – Unknown member ID
-- [ ] Decide the behaviour first: return `not covered` or throw a clear error? Write the test for that decision.
-- [ ] Red, then green, then commit.
+- [x] Decide the behaviour first: return `not covered` or throw a clear error? Write the test for that decision.
+- [x] Red, then green, then commit.
 
 ### Step 4 – Try a mock (on purpose)
-- [ ] Write one test using `vi.fn()` that checks the client **was called with** the right member ID.
-- [ ] Note how this test depends on *how* the service works, not just *what* it returns. You'll need this for the reflection.
-- [ ] Commit.
+- [x] Write one test using `vi.fn()` that checks the client **was called with** the right member ID.
+- [x] Note how this test depends on *how* the service works, not just *what* it returns. You'll need this for the reflection.
+- [x] Commit.
 
 ### Step 5 – Slow payer
-- [ ] Make a fake that responds after a long delay, e.g. 10 seconds.
-- [ ] Decide the timeout, e.g. 2 seconds, and what happens when it's hit: a clear error or a `timeout` result.
-- [ ] Use `vi.useFakeTimers()` and `vi.advanceTimersByTime(...)` so the test runs instantly.
-- [ ] Red, then green, then commit.
+- [x] Make a fake that responds after a long delay, e.g. 10 seconds.
+- [x] Decide the timeout, e.g. 2 seconds, and what happens when it's hit: a clear error or a `timeout` result.
+- [x] Use `vi.useFakeTimers()` and `vi.advanceTimersByTime(...)` so the test runs instantly.
+- [x] Red, then green, then commit.
 
 ### Step 6 – Payer returns an error page
-- [ ] Make a fake that returns HTML or a 500-style error instead of proper data.
-- [ ] The service should not crash or return a wrong answer. It should return or throw a clear error.
-- [ ] Red, then green, then commit.
+- [x] Make a fake that returns HTML or a 500-style error instead of proper data.
+- [x] The service should not crash or return a wrong answer. It should return or throw a clear error.
+- [x] Red, then green, then commit.
 
 ### Step 7 – Refactor
-- [ ] With all tests green, clean up names and remove duplication, e.g. a helper that builds fakes.
-- [ ] Commit each refactor: `refactor: ...`.
+- [x] With all tests green, clean up names and remove duplication, e.g. a helper that builds fakes.
+- [x] Commit each refactor: `refactor: ...`.
 
 ### Step 8 – Reflection
-- [ ] Write a short note, e.g. `day3-eligibility-check/REFLECTION.md`, answering:
+- [x] Write a short note, e.g. `day3-eligibility-check/REFLECTION.md`, answering:
   - Where did a **mock** make a test brittle?
   - Where did a **fake** make a test clearer?
 
@@ -105,15 +105,6 @@ Start with the caller's view: `checkEligibility('M123')` returns `covered`. Writ
 | **S** – Simple | One idea per test |
 
 ---
-
-## What to say if someone asks what I did
-
-- "I built an eligibility-check service **outside-in**. I started from the caller's test and let it tell me which collaborator I needed, the payer client."
-- "I **never called a real network** in tests. The payer client is injected, and I used a hand-written **fake** for most tests."
-- "I know the difference between **stubs, mocks, fakes and spies**, and I used Vitest's `vi.fn`, `vi.spyOn` and fake timers."
-- "I covered the failure cases: a **slow payer** (timeout, tested instantly with fake timers) and a payer returning an **error page**."
-- "I compared **classical vs mockist** styles. Mocks checking calls were more brittle when I refactored, and fakes made the tests read like real scenarios."
-- "My git history shows the **red → green → refactor** cycle, one commit per step."
 
 ## Focus points
 - Write the **test first**, from the caller's point of view.
