@@ -14,5 +14,5 @@ test('returns not covered for a member the payer doesn\'t covers',async ()=>{
 
 test('Throws an error for an empty ID',async ()=>{
     const payer = new FakePayerClient(['M123'])
-    expect(await check('', payer)).toThrow('Empty Id')
+    await expect(check('', payer)).rejects.toThrow('Empty Id')
 })
