@@ -6,3 +6,8 @@ test('returns covered for a member the payer covers',async ()=>{
     const payer = new FakePayerClient(['M123'])
     expect(await check('M123', payer)).toBe('covered')
 })
+
+test('returns not covered for a member the payer doesn\'t covers',async ()=>{
+    const payer = new FakePayerClient(['M123'])
+    expect(await check('M124', payer)).toBe('not covered')
+})
