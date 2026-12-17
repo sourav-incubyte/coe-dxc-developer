@@ -7,6 +7,8 @@ Work only inside the folder for the current task.
 1. Write ONE failing test. Do not write production code first.
 2. Run the tests and show the failure. It must fail on an assertion,
    not on a syntax, import or type error.
+   Exception: the first test of a new function may fail because the function
+   does not exist yet.
 3. Write the smallest code that makes it pass. Nothing extra.
 4. Run `npm run check` and show the output.
 5. Refactor only while all tests are green.
