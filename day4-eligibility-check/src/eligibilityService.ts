@@ -24,8 +24,11 @@ export async function check(memberId: string, payer: PayerClient): Promise<strin
     })
 }
 
-export async function checkAll(requests: { memberId: string, payer: PayerClient }[]) {
-    const result: Record<string, { covered: string[], notCovered: string[], errors: { memberId: string, reason: string }[] }> = {}
+export type CheckRequest = { memberId: string, payer: PayerClient }
+export type PayerGroup = { covered: string[], notCovered: string[], errors: { memberId: string, reason: string }[] }
+
+export async function checkAll(requests: CheckRequest[]): Promise<Record<string, PayerGroup>> {
+    const result: Record<string, PayerGroup> = {}
     // Start every check at once and wait until all have finished, failed ones included
     const outcomes = await Promise.allSettled(requests.map(request => check(request.memberId, request.payer)))
     requests.forEach((request, i) => {
