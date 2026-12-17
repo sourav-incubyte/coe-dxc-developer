@@ -98,4 +98,17 @@ describe('checkAll',()=>{
             Aetna: { covered: [], notCovered: ['M2'], errors: [] }
         })
     })
+
+    test('splits several members of one payer into covered and notCovered, in input order',async ()=>{
+        const aetna = new FakePayerClient('Aetna', ['M1', 'M3'])
+        const result = await checkAll([
+            { memberId: 'M1', payer: aetna },
+            { memberId: 'M2', payer: aetna },
+            { memberId: 'M3', payer: aetna },
+            { memberId: 'M4', payer: aetna },
+        ])
+        expect(result).toEqual({
+            Aetna: { covered: ['M1', 'M3'], notCovered: ['M2', 'M4'], errors: [] }
+        })
+    })
 })
