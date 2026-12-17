@@ -84,4 +84,11 @@ describe('checkAll',()=>{
     test('returns an empty result for an empty batch',async ()=>{
         expect(await checkAll([])).toEqual({})
     })
+
+    test('puts a covered member in the covered list of its payer',async ()=>{
+        const aetna = new FakePayerClient('Aetna', ['M1'])
+        expect(await checkAll([{ memberId: 'M1', payer: aetna }])).toEqual({
+            Aetna: { covered: ['M1'], notCovered: [], errors: [] }
+        })
+    })
 })
