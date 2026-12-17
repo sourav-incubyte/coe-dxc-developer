@@ -27,11 +27,12 @@ export async function check(memberId: string, payer: PayerClient): Promise<strin
 export async function checkAll(requests: { memberId: string, payer: PayerClient }[]) {
     const result: Record<string, { covered: string[], notCovered: string[], errors: { memberId: string, reason: string }[] }> = {}
     for(const request of requests){
+        const group = result[request.payer.name] ??= { covered: [], notCovered: [], errors: [] }
         const status = await check(request.memberId, request.payer)
         if(status == 'covered'){
-            result[request.payer.name] = { covered: [request.memberId], notCovered: [], errors: [] }
+            group.covered.push(request.memberId)
         }else{
-            result[request.payer.name] = { covered: [], notCovered: [request.memberId], errors: [] }
+            group.notCovered.push(request.memberId)
         }
     }
     return result
