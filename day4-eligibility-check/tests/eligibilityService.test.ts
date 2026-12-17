@@ -78,6 +78,15 @@ describe('payer problems',()=>{
 
         await expect(check('M123', payer)).rejects.toThrow('Invalid payer response')
     })
+
+    test('cancels the timeout timer once the payer answers',async ()=>{
+        vi.useFakeTimers()
+        const payer = new FakePayerClient('Aetna', ['M123'])
+
+        await check('M123', payer)
+
+        expect(vi.getTimerCount()).toBe(0)
+    })
 })
 
 describe('checkAll',()=>{
