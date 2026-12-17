@@ -1,5 +1,5 @@
 import { afterEach,describe,expect,test,vi } from 'vitest'
-import { check } from '../src/eligibilityService'
+import { check, checkAll } from '../src/eligibilityService'
 import { FakePayerClient } from './fakePayerClient'
 import { SlowPayerClient } from './slowPayerClient'
 
@@ -77,5 +77,11 @@ describe('payer problems',()=>{
         const payer = { name: 'StubPayer', isCovered: vi.fn().mockResolvedValue('<html>500 Internal Server Error</html>') }
 
         await expect(check('M123', payer)).rejects.toThrow('Invalid payer response')
+    })
+})
+
+describe('checkAll',()=>{
+    test('returns an empty result for an empty batch',async ()=>{
+        expect(await checkAll([])).toEqual({})
     })
 })
