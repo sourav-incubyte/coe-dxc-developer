@@ -157,4 +157,24 @@ describe('checkAll',()=>{
             Aetna: { covered: [], notCovered: [], errors: [{ memberId: 'M1', reason: 'Invalid payer response' }] }
         })
     })
+
+    test('checks all members in parallel, so the batch takes as long as the slowest payer',async ()=>{
+        vi.useFakeTimers()
+        const slowA = new SlowPayerClient('SlowA', 1500)
+        const slowB = new SlowPayerClient('SlowB', 1500)
+
+        let finished = false
+        const result = checkAll([
+            { memberId: 'M1', payer: slowA },
+            { memberId: 'M2', payer: slowB },
+        ]).then(r => { finished = true; return r })
+        await vi.advanceTimersByTimeAsync(1500)
+
+        // In parallel both answer at 1.5 s; one after another would need 3 s
+        expect(finished).toBe(true)
+        expect(await result).toEqual({
+            SlowA: { covered: ['M1'], notCovered: [], errors: [] },
+            SlowB: { covered: ['M2'], notCovered: [], errors: [] }
+        })
+    })
 })
