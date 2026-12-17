@@ -23,3 +23,7 @@ export async function check(memberId: string, payer: PayerClient): Promise<strin
         }
     })
 }
+
+export async function checkAll(requests: { memberId: string, payer: PayerClient }[]) {
+    return {}
+}
