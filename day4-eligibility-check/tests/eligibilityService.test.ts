@@ -111,4 +111,18 @@ describe('checkAll',()=>{
             Aetna: { covered: ['M1', 'M3'], notCovered: ['M2', 'M4'], errors: [] }
         })
     })
+
+    test('puts members of different payers in separate groups',async ()=>{
+        const aetna = new FakePayerClient('Aetna', ['M1'])
+        const cigna = new FakePayerClient('Cigna', ['M3'])
+        const result = await checkAll([
+            { memberId: 'M1', payer: aetna },
+            { memberId: 'M2', payer: cigna },
+            { memberId: 'M3', payer: cigna },
+        ])
+        expect(result).toEqual({
+            Aetna: { covered: ['M1'], notCovered: [], errors: [] },
+            Cigna: { covered: ['M3'], notCovered: ['M2'], errors: [] }
+        })
+    })
 })
