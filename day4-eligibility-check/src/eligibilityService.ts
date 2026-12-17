@@ -8,8 +8,9 @@ export async function check(memberId: string, payer: PayerClient): Promise<strin
         throw new Error('Invalid Id')
     }
     // Rejects after 2 seconds; whichever of the payer and the timeout finishes first wins
+    let timer: ReturnType<typeof setTimeout> | undefined
     const timeout = new Promise<never>((_, reject)=>{
-        setTimeout(()=>reject(new Error('Payer timed out')), 2000)
+        timer = setTimeout(()=>reject(new Error('Payer timed out')), 2000)
     })
     return Promise.race([payer.isCovered(memberId), timeout]).then((v)=>{
         // The network can send anything (e.g. an HTML error page), so check it is a real boolean
@@ -21,7 +22,7 @@ export async function check(memberId: string, payer: PayerClient): Promise<strin
         }else{
             return 'covered'
         }
-    })
+    }).finally(()=>clearTimeout(timer))
 }
 
 export type CheckRequest = { memberId: string, payer: PayerClient }
