@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "vitest"
+    "test": "vitest",
+    "typecheck": "tsc --noEmit",
+    "check": "vitest run && tsc --noEmit"
   },
   "keywords": [],
   "author": "",
