@@ -167,6 +167,14 @@ describe('checkAll',()=>{
         })
     })
 
+    test('uses the rejected value as the reason when the payer rejects with something that is not an Error',async ()=>{
+        // A stub: the payer client rejects with a plain string, as some network libraries do
+        const payer = { name: 'Aetna', isCovered: vi.fn().mockRejectedValue('network down') }
+        expect(await checkAll([{ memberId: 'M1', payer }])).toEqual({
+            Aetna: { covered: [], notCovered: [], errors: [{ memberId: 'M1', reason: 'network down' }] }
+        })
+    })
+
     test('checks all members in parallel, so the batch takes as long as the slowest payer',async ()=>{
         vi.useFakeTimers()
         const slowA = new SlowPayerClient('SlowA', 1500)
