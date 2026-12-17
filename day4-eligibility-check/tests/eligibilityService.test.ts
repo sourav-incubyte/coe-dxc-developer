@@ -148,4 +148,13 @@ describe('checkAll',()=>{
             Aetna: { covered: ['M1'], notCovered: [], errors: [{ memberId: 'abc', reason: 'Invalid Id' }] }
         })
     })
+
+    test('puts a member whose payer returns an error page in the errors list',async ()=>{
+        // A stub: the payer answers with an HTML error page instead of true/false
+        const payer = { name: 'Aetna', isCovered: vi.fn().mockResolvedValue('<html>500 Internal Server Error</html>') }
+        const result = await checkAll([{ memberId: 'M1', payer }])
+        expect(result).toEqual({
+            Aetna: { covered: [], notCovered: [], errors: [{ memberId: 'M1', reason: 'Invalid payer response' }] }
+        })
+    })
 })
