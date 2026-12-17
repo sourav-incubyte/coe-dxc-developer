@@ -51,7 +51,7 @@ Work through this list **one test at a time** (red → green → refactor, commi
 | 6 | B | Two clients with the same name are merged into one group |
 | 7 | E | Invalid ID goes in `errors` with `'Invalid Id'`; the other members are still reported |
 | 8 | E | Error page goes in `errors` with `'Invalid payer response'` |
-| 9 | E | A payer that times out goes in `errors` with `'Payer timed out'`; another payer's members still get answers (fake timers) |
+| ~~9~~ | E | ~~A payer that times out goes in `errors` with `'Payer timed out'`~~ – **dropped**: every bug it caught (hard-coded reason, errors rethrown, failed member dropped) was already caught by #7 or #8. The timeout itself is covered by the `check()` tests. |
 | 10 | B | Checks run in parallel: two payers taking 1.5 s each finish by 1.5 s, not 3 s (fake timers) |
 
 - **I** – Interface: covered by tests 2–5, which check the full result shape with `toEqual`.
