@@ -76,9 +76,9 @@ For each item on the test list:
 - [x] Keep a short note of what I broke and which test caught it, for the PR description.
 
 ### Step 5 – Pull request
-- [ ] Push the branch as `sourav-incubyte` and open a PR into `main`.
-- [ ] Review it as if a teammate wrote it: read every test and every line, and leave comments where something is unclear, untested or too big.
-- [ ] Fix what the review finds, then merge.
+- [x] Push the branch as `sourav-incubyte` and open a PR into `main`.
+- [x] Review it as if a teammate wrote it: read every test and every line, and leave comments where something is unclear, untested or too big.
+- [x] Fix what the review finds, then merge.
 
 ### Step 6 – Reflection
 - [ ] Write `day4-eligibility-check/REFLECTION.md`: three signs that AI output needs a closer human look, with an example from this day for each.
