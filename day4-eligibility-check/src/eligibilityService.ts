@@ -36,7 +36,9 @@ export async function checkAll(requests: CheckRequest[]): Promise<Record<string,
         const group = result[request.payer.name] ??= { covered: [], notCovered: [], errors: [] }
         const outcome = outcomes[i]
         if(outcome.status == 'rejected'){
-            group.errors.push({ memberId: request.memberId, reason: (outcome.reason as Error).message })
+            // A payer can reject with anything, not only an Error, so don't trust a cast
+            const reason = outcome.reason instanceof Error ? outcome.reason.message : String(outcome.reason)
+            group.errors.push({ memberId: request.memberId, reason })
         }else if(outcome.value == 'covered'){
             group.covered.push(request.memberId)
         }else{
