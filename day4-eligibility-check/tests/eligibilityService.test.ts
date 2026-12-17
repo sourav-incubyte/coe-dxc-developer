@@ -91,4 +91,11 @@ describe('checkAll',()=>{
             Aetna: { covered: ['M1'], notCovered: [], errors: [] }
         })
     })
+
+    test('puts a member who is not covered in the notCovered list of its payer',async ()=>{
+        const aetna = new FakePayerClient('Aetna', [])
+        expect(await checkAll([{ memberId: 'M2', payer: aetna }])).toEqual({
+            Aetna: { covered: [], notCovered: ['M2'], errors: [] }
+        })
+    })
 })
