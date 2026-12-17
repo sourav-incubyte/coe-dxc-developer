@@ -28,11 +28,15 @@ export async function checkAll(requests: { memberId: string, payer: PayerClient 
     const result: Record<string, { covered: string[], notCovered: string[], errors: { memberId: string, reason: string }[] }> = {}
     for(const request of requests){
         const group = result[request.payer.name] ??= { covered: [], notCovered: [], errors: [] }
-        const status = await check(request.memberId, request.payer)
-        if(status == 'covered'){
-            group.covered.push(request.memberId)
-        }else{
-            group.notCovered.push(request.memberId)
+        try{
+            const status = await check(request.memberId, request.payer)
+            if(status == 'covered'){
+                group.covered.push(request.memberId)
+            }else{
+                group.notCovered.push(request.memberId)
+            }
+        }catch(error){
+            group.errors.push({ memberId: request.memberId, reason: (error as Error).message })
         }
     }
     return result
