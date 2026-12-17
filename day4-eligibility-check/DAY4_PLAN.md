@@ -63,11 +63,11 @@ For every test the AI writes, ask:
 
 ### Step 3 – Drive the feature with Claude, one test at a time
 For each item on the test list:
-- [ ] Claude writes **one** failing test, and I read it before anything else happens.
-- [ ] Claude runs the tests to confirm it is red **for the right reason**, then commits `red: ...`.
-- [ ] Claude writes the **smallest** code to pass, runs the checks, then commits `green: ...`.
-- [ ] Refactor if needed, then commit `refactor: ...`.
-- [ ] Stop Claude if it writes more than one test or more code than the test needs.
+- [x] Claude writes **one** failing test, and I read it before anything else happens.
+- [x] Claude runs the tests to confirm it is red **for the right reason**, then commits `red: ...`.
+- [x] Claude writes the **smallest** code to pass, runs the checks, then commits `green: ...`.
+- [x] Refactor if needed, then commit `refactor: ...`.
+- [x] Stop Claude if it writes more than one test or more code than the test needs.
 
 ### Step 4 – Break it on purpose
 - [ ] Make small changes that break the code, one at a time (e.g. swap covered/notCovered, drop a member, use the wrong payer name).
