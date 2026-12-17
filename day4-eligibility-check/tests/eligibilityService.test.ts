@@ -1,0 +1,81 @@
+import { afterEach,describe,expect,test,vi } from 'vitest'
+import { check } from '../src/eligibilityService'
+import { FakePayerClient } from './fakePayerClient'
+import { SlowPayerClient } from './slowPayerClient'
+
+afterEach(()=>{
+    vi.useRealTimers()
+})
+
+describe('valid member IDs',()=>{
+    test('returns covered for a member the payer covers',async ()=>{
+        const payer = new FakePayerClient(['M123'])
+        expect(await check('M123', payer)).toBe('covered')
+    })
+
+    test('returns not covered for a member the payer does not cover',async ()=>{
+        const payer = new FakePayerClient(['M123'])
+        expect(await check('M124', payer)).toBe('not covered')
+    })
+
+    test('calls the payer once with the member ID',async ()=>{
+        // A mock payer: isCovered is a mock function that records its calls
+        // and resolves to true (like Mockito's thenAnswer((_) async => true))
+        const payer = { isCovered: vi.fn().mockResolvedValue(true) }
+
+        await check('M123', payer)
+
+        // Mock assertions check HOW the payer was used (like Mockito's verify)
+        expect(payer.isCovered).toHaveBeenCalledWith('M123')
+        expect(payer.isCovered).toHaveBeenCalledTimes(1)
+    })
+})
+
+describe('invalid member IDs',()=>{
+    test('throws an error for an empty ID',async ()=>{
+        const payer = new FakePayerClient(['M123'])
+        await expect(check('', payer)).rejects.toThrow('Empty Id')
+    })
+
+    test('throws an error for a badly formatted ID',async ()=>{
+        const payer = new FakePayerClient(['M123'])
+        await expect(check('abc', payer)).rejects.toThrow('Invalid Id')
+    })
+
+    test('does not call the payer for an invalid ID',async ()=>{
+        const payer = new FakePayerClient(['M123'])
+        const isCoveredSpy = vi.spyOn(payer, 'isCovered')
+        await expect(check('abc', payer)).rejects.toThrow('Invalid Id')
+        expect(isCoveredSpy).not.toHaveBeenCalled()
+    })
+})
+
+describe('payer problems',()=>{
+    test('throws an error when the payer takes longer than 2 seconds',async ()=>{
+        vi.useFakeTimers()
+        const payer = new SlowPayerClient(10_000)
+
+        const result = check('M123', payer)
+        const assertion = expect(result).rejects.toThrow('Payer timed out')
+        await vi.advanceTimersByTimeAsync(2000)
+
+        await assertion
+    })
+
+    test('returns covered when the payer answers just within 2 seconds',async ()=>{
+        vi.useFakeTimers()
+        const payer = new SlowPayerClient(1500)
+
+        const result = check('M123', payer)
+        await vi.advanceTimersByTimeAsync(1500)
+
+        expect(await result).toBe('covered')
+    })
+
+    test('throws an error when the payer returns an error page',async ()=>{
+        // A stub: isCovered resolves with an HTML error page instead of true/false
+        const payer = { isCovered: vi.fn().mockResolvedValue('<html>500 Internal Server Error</html>') }
+
+        await expect(check('M123', payer)).rejects.toThrow('Invalid payer response')
+    })
+})
