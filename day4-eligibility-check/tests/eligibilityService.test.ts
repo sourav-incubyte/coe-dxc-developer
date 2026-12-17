@@ -125,4 +125,16 @@ describe('checkAll',()=>{
             Cigna: { covered: ['M3'], notCovered: ['M2'], errors: [] }
         })
     })
+
+    test('merges two payer clients with the same name into one group',async ()=>{
+        const aetnaEast = new FakePayerClient('Aetna', ['M1'])
+        const aetnaWest = new FakePayerClient('Aetna', [])
+        const result = await checkAll([
+            { memberId: 'M1', payer: aetnaEast },
+            { memberId: 'M2', payer: aetnaWest },
+        ])
+        expect(result).toEqual({
+            Aetna: { covered: ['M1'], notCovered: ['M2'], errors: [] }
+        })
+    })
 })
