@@ -137,4 +137,15 @@ describe('checkAll',()=>{
             Aetna: { covered: ['M1'], notCovered: ['M2'], errors: [] }
         })
     })
+
+    test('puts an invalid ID in the errors list of its payer and still reports the others',async ()=>{
+        const aetna = new FakePayerClient('Aetna', ['M1'])
+        const result = await checkAll([
+            { memberId: 'abc', payer: aetna },
+            { memberId: 'M1', payer: aetna },
+        ])
+        expect(result).toEqual({
+            Aetna: { covered: ['M1'], notCovered: [], errors: [{ memberId: 'abc', reason: 'Invalid Id' }] }
+        })
+    })
 })
