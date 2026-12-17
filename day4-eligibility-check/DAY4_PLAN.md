@@ -70,10 +70,10 @@ For each item on the test list:
 - [x] Stop Claude if it writes more than one test or more code than the test needs.
 
 ### Step 4 – Break it on purpose
-- [ ] Make small changes that break the code, one at a time (e.g. swap covered/notCovered, drop a member, use the wrong payer name).
-- [ ] For each one, run the tests: at least one must fail.
-- [ ] Any test that never fails for any change gets **deleted** (or rewritten), then commit `test: remove test that catches nothing`.
-- [ ] Keep a short note of what I broke and which test caught it, for the PR description.
+- [x] Make small changes that break the code, one at a time (e.g. swap covered/notCovered, drop a member, use the wrong payer name).
+- [x] For each one, run the tests: at least one must fail.
+- [x] Any test that never fails for any change gets **deleted** (or rewritten). Result: none deleted (see `MUTATIONS.md`).
+- [x] Keep a short note of what I broke and which test caught it, for the PR description.
 
 ### Step 5 – Pull request
 - [ ] Push the branch as `sourav-incubyte` and open a PR into `main`.
