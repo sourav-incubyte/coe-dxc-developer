@@ -80,9 +80,9 @@ For each step:
 - [x] Never change behaviour, not even to fix a "bug".
 
 ### Step 4 – Conjured item (test-first)
-- [ ] Write the Conjured tests first: before and after the sell-by date, and quality never below 0.
-- [ ] Red → green → refactor, commit each.
-- [ ] Notice how easy this is now, compared with adding it to the original `if` mess.
+- [x] Write the Conjured tests first: before and after the sell-by date, and quality never below 0.
+- [x] Red → green → refactor, commit each.
+- [x] Notice how easy this is now, compared with adding it to the original `if` mess.
 
 ### Step 5 – Pull request
 - [ ] Push the branch as `sourav-incubyte` and open a PR into `main`.
