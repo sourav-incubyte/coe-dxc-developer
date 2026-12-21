@@ -63,6 +63,10 @@ describe('normal item', () => {
   test('is not clamped to 50 when created above 50', () => {
     expect(updateOnce('foo', 10, 60)).toEqual({ sellIn: 9, quality: 59 })
   })
+
+  test('includes an item named like a built-in object property (toString)', () => {
+    expect(updateOnce('toString', 10, 20)).toEqual({ sellIn: 9, quality: 19 })
+  })
 })
 
 describe('Aged Brie', () => {
