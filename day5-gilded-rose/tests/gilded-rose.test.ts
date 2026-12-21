@@ -155,4 +155,8 @@ describe('Conjured item', () => {
   test('never goes below 0 quality once expired', () => {
     expect(updateOnce(CONJURED, 0, 3)).toEqual({ sellIn: -1, quality: 0 })
   })
+
+  test('includes any item whose name starts with "Conjured"', () => {
+    expect(updateOnce('Conjured Sword', 10, 20)).toEqual({ sellIn: 9, quality: 18 })
+  })
 })
