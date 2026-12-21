@@ -85,9 +85,9 @@ For each step:
 - [x] Notice how easy this is now, compared with adding it to the original `if` mess.
 
 ### Step 5 – Pull request
-- [ ] Push the branch as `sourav-incubyte` and open a PR into `main`.
-- [ ] Review it as if a teammate wrote it.
-- [ ] Fix what the review finds, then merge (merge commit, to keep the history).
+- [x] Push the branch as `sourav-incubyte` and open a PR into `main`.
+- [x] Review it as if a teammate wrote it.
+- [x] Fix what the review finds, then merge (merge commit, to keep the history).
 
 ### Step 6 – Reflection (for the CoE call)
 - [ ] Be ready to explain: **how did I know it was safe to change the code?** Coverage, characterisation tests, breaking the code on purpose, small green steps, reverting on red.
