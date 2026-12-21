@@ -33,6 +33,16 @@ export class GildedRose {
     if (item.name == SULFURAS) {
       return
     }
+    if (item.name == AGED_BRIE) {
+      if (item.quality < 50) {
+        item.quality = item.quality + 1
+      }
+      item.sellIn = item.sellIn - 1;
+      if (item.sellIn < 0 && item.quality < 50) {
+        item.quality = item.quality + 1
+      }
+      return
+    }
     if (item.name != AGED_BRIE && item.name != BACKSTAGE_PASS) {
       if (item.quality > 0) {
         item.quality = item.quality - 1
