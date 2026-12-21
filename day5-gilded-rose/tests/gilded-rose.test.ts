@@ -7,6 +7,7 @@ import { GildedRose, Item } from '../src/gilded-rose'
 const AGED_BRIE = 'Aged Brie'
 const BACKSTAGE_PASS = 'Backstage passes to a TAFKAL80ETC concert'
 const SULFURAS = 'Sulfuras, Hand of Ragnaros'
+const CONJURED = 'Conjured Mana Cake'
 
 // Runs one day for a single item and returns its new sellIn and quality
 function updateOnce(name: string, sellIn: number, quality: number) {
@@ -135,5 +136,11 @@ describe('Sulfuras', () => {
 
   test('keeps whatever quality it was created with (not forced to 80)', () => {
     expect(updateOnce(SULFURAS, 10, 10)).toEqual({ sellIn: 10, quality: 10 })
+  })
+})
+
+describe('Conjured item', () => {
+  test('loses 2 quality per day', () => {
+    expect(updateOnce(CONJURED, 10, 20)).toEqual({ sellIn: 9, quality: 18 })
   })
 })
