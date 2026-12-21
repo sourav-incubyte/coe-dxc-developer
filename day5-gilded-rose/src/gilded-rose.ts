@@ -86,6 +86,9 @@ const updaters: Record<string, ItemUpdater> = {
 
 // Any item without a special rule is a normal item
 function updaterFor(name: string): ItemUpdater {
+  if (name.startsWith('Conjured')) {
+    return new Conjured()
+  }
   return updaters[name] ?? new NormalItem()
 }
 
