@@ -73,11 +73,11 @@ Claude explains and suggests; **the tests decide**. If a suggested step turns an
 
 ### Step 3 – Refactor in small steps
 For each step:
-- [ ] Ask Claude to suggest **the next single refactoring**, and why.
-- [ ] Apply it, then run `npm run check`.
-- [ ] Green → commit `refactor: ...`. Red → **revert**, don't debug.
-- [ ] Typical path: extract function per item type → rename → replace conditional with polymorphism.
-- [ ] Never change behaviour, not even to fix a "bug".
+- [x] Ask Claude to suggest **the next single refactoring**, and why.
+- [x] Apply it, then run `npm run check`.
+- [x] Green → commit `refactor: ...`. Red → **revert**, don't debug.
+- [x] Typical path: extract function per item type → rename → replace conditional with polymorphism.
+- [x] Never change behaviour, not even to fix a "bug".
 
 ### Step 4 – Conjured item (test-first)
 - [ ] Write the Conjured tests first: before and after the sell-by date, and quality never below 0.
