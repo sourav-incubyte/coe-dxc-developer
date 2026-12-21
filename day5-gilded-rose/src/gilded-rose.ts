@@ -30,6 +30,9 @@ export class GildedRose {
   }
 
   private updateItem(item: Item) {
+    if (item.name == SULFURAS) {
+      return
+    }
     if (item.name != AGED_BRIE && item.name != BACKSTAGE_PASS) {
       if (item.quality > 0) {
         if (item.name != SULFURAS) {
