@@ -77,18 +77,19 @@ class Sulfuras implements ItemUpdater {
   update(item: Item) {}
 }
 
-const updaters: Record<string, ItemUpdater> = {
-  [AGED_BRIE]: new AgedBrie(),
-  [BACKSTAGE_PASS]: new BackstagePass(),
-  [SULFURAS]: new Sulfuras(),
-}
+// A Map, not a plain object: a plain object also "has" keys like toString
+const updaters = new Map<string, ItemUpdater>([
+  [AGED_BRIE, new AgedBrie()],
+  [BACKSTAGE_PASS, new BackstagePass()],
+  [SULFURAS, new Sulfuras()],
+])
 
 // Any item without a special rule is a normal item
 function updaterFor(name: string): ItemUpdater {
   if (name.startsWith(CONJURED_PREFIX)) {
     return new Conjured()
   }
-  return updaters[name] ?? new NormalItem()
+  return updaters.get(name) ?? new NormalItem()
 }
 
 export class GildedRose {
