@@ -51,11 +51,11 @@ Claude explains and suggests; **the tests decide**. If a suggested step turns an
 ## Steps
 
 ### Step 0 – Setup
-- [ ] Copy the TypeScript version of the kata (Emily Bache's `GildedRose-Refactoring-Kata`) into `day5-gilded-rose/`.
-- [ ] Make it run with Vitest, add `tsconfig.json` and `npm run check` (tests + type check), like Day 4.
-- [ ] Add `@vitest/coverage-v8` and a `coverage` script, so branch coverage can be measured.
-- [ ] Commit on `main`: `chore: add gilded rose kata`.
-- [ ] Create the branch `day5-gilded-rose`.
+- [x] Copy the TypeScript version of the kata (Emily Bache's `GildedRose-Refactoring-Kata`) into `day5-gilded-rose/`.
+- [x] Make it run with Vitest, add `tsconfig.json` and `npm run check` (tests + type check), like Day 4.
+- [x] Add `@vitest/coverage-v8` and a `coverage` script, so branch coverage can be measured.
+- [x] Commit on `main`: `chore: add gilded rose kata`.
+- [x] Create the branch `day5-gilded-rose`.
 
 ### Step 1 – Read and understand (no changes)
 - [ ] Read the requirements text from the kata.
