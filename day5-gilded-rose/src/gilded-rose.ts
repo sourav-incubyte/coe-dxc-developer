@@ -13,6 +13,7 @@ export class Item {
 const AGED_BRIE = 'Aged Brie'
 const BACKSTAGE_PASS = 'Backstage passes to a TAFKAL80ETC concert'
 const SULFURAS = 'Sulfuras, Hand of Ragnaros'
+const CONJURED = 'Conjured Mana Cake'
 
 // Each kind of item knows how one day changes it
 interface ItemUpdater {
@@ -61,6 +62,13 @@ class BackstagePass implements ItemUpdater {
   }
 }
 
+class Conjured implements ItemUpdater {
+  update(item: Item) {
+    item.quality = item.quality - 2
+    item.sellIn = item.sellIn - 1
+  }
+}
+
 // Legendary: never has to be sold and never changes
 class Sulfuras implements ItemUpdater {
   update(item: Item) {}
@@ -70,6 +78,7 @@ const updaters: Record<string, ItemUpdater> = {
   [AGED_BRIE]: new AgedBrie(),
   [BACKSTAGE_PASS]: new BackstagePass(),
   [SULFURAS]: new Sulfuras(),
+  [CONJURED]: new Conjured(),
 }
 
 // Any item without a special rule is a normal item
