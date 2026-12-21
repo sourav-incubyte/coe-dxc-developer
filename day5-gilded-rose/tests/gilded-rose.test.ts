@@ -147,4 +147,8 @@ describe('Conjured item', () => {
   test('loses 4 quality once the sell-by date has passed', () => {
     expect(updateOnce(CONJURED, 0, 20)).toEqual({ sellIn: -1, quality: 16 })
   })
+
+  test('never goes below 0 quality', () => {
+    expect(updateOnce(CONJURED, 10, 1)).toEqual({ sellIn: 9, quality: 0 })
+  })
 })
