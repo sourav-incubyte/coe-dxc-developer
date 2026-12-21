@@ -58,18 +58,18 @@ Claude explains and suggests; **the tests decide**. If a suggested step turns an
 - [x] Create the branch `day5-gilded-rose`.
 
 ### Step 1 – Read and understand (no changes)
-- [ ] Read the requirements text from the kata.
-- [ ] Ask Claude to **explain** `updateQuality()`: which branch handles which rule?
-- [ ] Note anything surprising, e.g. behaviour that looks like a bug. Don't fix it, just note it.
+- [x] Read the requirements text from the kata.
+- [x] Ask Claude to **explain** `updateQuality()`: which branch handles which rule?
+- [x] Note anything surprising, e.g. behaviour that looks like a bug. Don't fix it, just note it.
 
 ### Step 2 – Characterisation tests
-- [ ] Run the coverage report first, to see the starting point (close to 0%).
-- [ ] Write **one named test per rule**, e.g. "normal item loses 1 quality per day", "Aged Brie gains quality", "Backstage pass drops to 0 after the concert".
-- [ ] Include the boundaries: `sellIn` 0 / -1, quality 0 / 50, Backstage passes at 11 / 10 / 6 / 5 days.
-- [ ] Each test asserts the **current** output, even if it looks wrong.
-- [ ] Re-run coverage after each few tests until **every branch is covered**.
-- [ ] Break the code on purpose a few times (like Day 4) to prove the tests catch it.
-- [ ] Commit: `test: ...` for each group of tests.
+- [x] Run the coverage report first, to see the starting point (close to 0%).
+- [x] Write **one named test per rule**, e.g. "normal item loses 1 quality per day", "Aged Brie gains quality", "Backstage pass drops to 0 after the concert".
+- [x] Include the boundaries: `sellIn` 0 / -1, quality 0 / 50, Backstage passes at 11 / 10 / 6 / 5 days.
+- [x] Each test asserts the **current** output, even if it looks wrong.
+- [x] Re-run coverage after each few tests until **every branch is covered**.
+- [x] Break the code on purpose a few times (like Day 4) to prove the tests catch it.
+- [x] Commit: `test: ...` for each group of tests.
 
 ### Step 3 – Refactor in small steps
 For each step:
