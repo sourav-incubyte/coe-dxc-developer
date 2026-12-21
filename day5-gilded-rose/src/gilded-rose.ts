@@ -34,37 +34,49 @@ export class GildedRose {
       return
     }
     if (item.name == AGED_BRIE) {
-      if (item.quality < 50) {
-        item.quality = item.quality + 1
-      }
-      item.sellIn = item.sellIn - 1;
-      if (item.sellIn < 0 && item.quality < 50) {
-        item.quality = item.quality + 1
-      }
+      updateAgedBrie(item)
       return
     }
     if (item.name == BACKSTAGE_PASS) {
-      if (item.quality < 50) {
-        item.quality = item.quality + 1
-        if (item.sellIn < 11 && item.quality < 50) {
-          item.quality = item.quality + 1
-        }
-        if (item.sellIn < 6 && item.quality < 50) {
-          item.quality = item.quality + 1
-        }
-      }
-      item.sellIn = item.sellIn - 1;
-      if (item.sellIn < 0) {
-        item.quality = 0
-      }
+      updateBackstagePass(item)
       return
     }
-    if (item.quality > 0) {
-      item.quality = item.quality - 1
+    updateNormalItem(item)
+  }
+}
+
+function updateAgedBrie(item: Item) {
+  if (item.quality < 50) {
+    item.quality = item.quality + 1
+  }
+  item.sellIn = item.sellIn - 1;
+  if (item.sellIn < 0 && item.quality < 50) {
+    item.quality = item.quality + 1
+  }
+}
+
+function updateBackstagePass(item: Item) {
+  if (item.quality < 50) {
+    item.quality = item.quality + 1
+    if (item.sellIn < 11 && item.quality < 50) {
+      item.quality = item.quality + 1
     }
-    item.sellIn = item.sellIn - 1;
-    if (item.sellIn < 0 && item.quality > 0) {
-      item.quality = item.quality - 1
+    if (item.sellIn < 6 && item.quality < 50) {
+      item.quality = item.quality + 1
     }
+  }
+  item.sellIn = item.sellIn - 1;
+  if (item.sellIn < 0) {
+    item.quality = 0
+  }
+}
+
+function updateNormalItem(item: Item) {
+  if (item.quality > 0) {
+    item.quality = item.quality - 1
+  }
+  item.sellIn = item.sellIn - 1;
+  if (item.sellIn < 0 && item.quality > 0) {
+    item.quality = item.quality - 1
   }
 }
