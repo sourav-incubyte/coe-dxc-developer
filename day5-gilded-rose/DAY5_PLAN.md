@@ -51,43 +51,43 @@ Claude explains and suggests; **the tests decide**. If a suggested step turns an
 ## Steps
 
 ### Step 0 – Setup
-- [ ] Copy the TypeScript version of the kata (Emily Bache's `GildedRose-Refactoring-Kata`) into `day5-gilded-rose/`.
-- [ ] Make it run with Vitest, add `tsconfig.json` and `npm run check` (tests + type check), like Day 4.
-- [ ] Add `@vitest/coverage-v8` and a `coverage` script, so branch coverage can be measured.
-- [ ] Commit on `main`: `chore: add gilded rose kata`.
-- [ ] Create the branch `day5-gilded-rose`.
+- [x] Copy the TypeScript version of the kata (Emily Bache's `GildedRose-Refactoring-Kata`) into `day5-gilded-rose/`.
+- [x] Make it run with Vitest, add `tsconfig.json` and `npm run check` (tests + type check), like Day 4.
+- [x] Add `@vitest/coverage-v8` and a `coverage` script, so branch coverage can be measured.
+- [x] Commit on `main`: `chore: add gilded rose kata`.
+- [x] Create the branch `day5-gilded-rose`.
 
 ### Step 1 – Read and understand (no changes)
-- [ ] Read the requirements text from the kata.
-- [ ] Ask Claude to **explain** `updateQuality()`: which branch handles which rule?
-- [ ] Note anything surprising, e.g. behaviour that looks like a bug. Don't fix it, just note it.
+- [x] Read the requirements text from the kata.
+- [x] Ask Claude to **explain** `updateQuality()`: which branch handles which rule?
+- [x] Note anything surprising, e.g. behaviour that looks like a bug. Don't fix it, just note it.
 
 ### Step 2 – Characterisation tests
-- [ ] Run the coverage report first, to see the starting point (close to 0%).
-- [ ] Write **one named test per rule**, e.g. "normal item loses 1 quality per day", "Aged Brie gains quality", "Backstage pass drops to 0 after the concert".
-- [ ] Include the boundaries: `sellIn` 0 / -1, quality 0 / 50, Backstage passes at 11 / 10 / 6 / 5 days.
-- [ ] Each test asserts the **current** output, even if it looks wrong.
-- [ ] Re-run coverage after each few tests until **every branch is covered**.
-- [ ] Break the code on purpose a few times (like Day 4) to prove the tests catch it.
-- [ ] Commit: `test: ...` for each group of tests.
+- [x] Run the coverage report first, to see the starting point (close to 0%).
+- [x] Write **one named test per rule**, e.g. "normal item loses 1 quality per day", "Aged Brie gains quality", "Backstage pass drops to 0 after the concert".
+- [x] Include the boundaries: `sellIn` 0 / -1, quality 0 / 50, Backstage passes at 11 / 10 / 6 / 5 days.
+- [x] Each test asserts the **current** output, even if it looks wrong.
+- [x] Re-run coverage after each few tests until **every branch is covered**.
+- [x] Break the code on purpose a few times (like Day 4) to prove the tests catch it.
+- [x] Commit: `test: ...` for each group of tests.
 
 ### Step 3 – Refactor in small steps
 For each step:
-- [ ] Ask Claude to suggest **the next single refactoring**, and why.
-- [ ] Apply it, then run `npm run check`.
-- [ ] Green → commit `refactor: ...`. Red → **revert**, don't debug.
-- [ ] Typical path: extract function per item type → rename → replace conditional with polymorphism.
-- [ ] Never change behaviour, not even to fix a "bug".
+- [x] Ask Claude to suggest **the next single refactoring**, and why.
+- [x] Apply it, then run `npm run check`.
+- [x] Green → commit `refactor: ...`. Red → **revert**, don't debug.
+- [x] Typical path: extract function per item type → rename → replace conditional with polymorphism.
+- [x] Never change behaviour, not even to fix a "bug".
 
 ### Step 4 – Conjured item (test-first)
-- [ ] Write the Conjured tests first: before and after the sell-by date, and quality never below 0.
-- [ ] Red → green → refactor, commit each.
-- [ ] Notice how easy this is now, compared with adding it to the original `if` mess.
+- [x] Write the Conjured tests first: before and after the sell-by date, and quality never below 0.
+- [x] Red → green → refactor, commit each.
+- [x] Notice how easy this is now, compared with adding it to the original `if` mess.
 
 ### Step 5 – Pull request
-- [ ] Push the branch as `sourav-incubyte` and open a PR into `main`.
-- [ ] Review it as if a teammate wrote it.
-- [ ] Fix what the review finds, then merge (merge commit, to keep the history).
+- [x] Push the branch as `sourav-incubyte` and open a PR into `main`.
+- [x] Review it as if a teammate wrote it.
+- [x] Fix what the review finds, then merge (merge commit, to keep the history).
 
 ### Step 6 – Reflection (for the CoE call)
 - [ ] Be ready to explain: **how did I know it was safe to change the code?** Coverage, characterisation tests, breaking the code on purpose, small green steps, reverting on red.
