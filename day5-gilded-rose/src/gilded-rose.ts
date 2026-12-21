@@ -14,6 +14,69 @@ const AGED_BRIE = 'Aged Brie'
 const BACKSTAGE_PASS = 'Backstage passes to a TAFKAL80ETC concert'
 const SULFURAS = 'Sulfuras, Hand of Ragnaros'
 
+// Each kind of item knows how one day changes it
+interface ItemUpdater {
+  update(item: Item): void
+}
+
+class NormalItem implements ItemUpdater {
+  update(item: Item) {
+    if (item.quality > 0) {
+      item.quality = item.quality - 1
+    }
+    item.sellIn = item.sellIn - 1;
+    if (item.sellIn < 0 && item.quality > 0) {
+      item.quality = item.quality - 1
+    }
+  }
+}
+
+class AgedBrie implements ItemUpdater {
+  update(item: Item) {
+    if (item.quality < 50) {
+      item.quality = item.quality + 1
+    }
+    item.sellIn = item.sellIn - 1;
+    if (item.sellIn < 0 && item.quality < 50) {
+      item.quality = item.quality + 1
+    }
+  }
+}
+
+class BackstagePass implements ItemUpdater {
+  update(item: Item) {
+    if (item.quality < 50) {
+      item.quality = item.quality + 1
+      if (item.sellIn < 11 && item.quality < 50) {
+        item.quality = item.quality + 1
+      }
+      if (item.sellIn < 6 && item.quality < 50) {
+        item.quality = item.quality + 1
+      }
+    }
+    item.sellIn = item.sellIn - 1;
+    if (item.sellIn < 0) {
+      item.quality = 0
+    }
+  }
+}
+
+// Legendary: never has to be sold and never changes
+class Sulfuras implements ItemUpdater {
+  update(item: Item) {}
+}
+
+const updaters: Record<string, ItemUpdater> = {
+  [AGED_BRIE]: new AgedBrie(),
+  [BACKSTAGE_PASS]: new BackstagePass(),
+  [SULFURAS]: new Sulfuras(),
+}
+
+// Any item without a special rule is a normal item
+function updaterFor(name: string): ItemUpdater {
+  return updaters[name] ?? new NormalItem()
+}
+
 export class GildedRose {
   items: Array<Item>;
 
@@ -23,60 +86,9 @@ export class GildedRose {
 
   updateQuality() {
     for (const item of this.items) {
-      this.updateItem(item)
+      updaterFor(item.name).update(item)
     }
 
     return this.items;
-  }
-
-  private updateItem(item: Item) {
-    if (item.name == SULFURAS) {
-      return
-    }
-    if (item.name == AGED_BRIE) {
-      updateAgedBrie(item)
-      return
-    }
-    if (item.name == BACKSTAGE_PASS) {
-      updateBackstagePass(item)
-      return
-    }
-    updateNormalItem(item)
-  }
-}
-
-function updateAgedBrie(item: Item) {
-  if (item.quality < 50) {
-    item.quality = item.quality + 1
-  }
-  item.sellIn = item.sellIn - 1;
-  if (item.sellIn < 0 && item.quality < 50) {
-    item.quality = item.quality + 1
-  }
-}
-
-function updateBackstagePass(item: Item) {
-  if (item.quality < 50) {
-    item.quality = item.quality + 1
-    if (item.sellIn < 11 && item.quality < 50) {
-      item.quality = item.quality + 1
-    }
-    if (item.sellIn < 6 && item.quality < 50) {
-      item.quality = item.quality + 1
-    }
-  }
-  item.sellIn = item.sellIn - 1;
-  if (item.sellIn < 0) {
-    item.quality = 0
-  }
-}
-
-function updateNormalItem(item: Item) {
-  if (item.quality > 0) {
-    item.quality = item.quality - 1
-  }
-  item.sellIn = item.sellIn - 1;
-  if (item.sellIn < 0 && item.quality > 0) {
-    item.quality = item.quality - 1
   }
 }
