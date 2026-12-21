@@ -159,4 +159,8 @@ describe('Conjured item', () => {
   test('includes any item whose name starts with "Conjured"', () => {
     expect(updateOnce('Conjured Sword', 10, 20)).toEqual({ sellIn: 9, quality: 18 })
   })
+
+  test('does not include an item with "Conjured" later in its name', () => {
+    expect(updateOnce('Anti-Conjured Charm', 10, 20)).toEqual({ sellIn: 9, quality: 19 })
+  })
 })
