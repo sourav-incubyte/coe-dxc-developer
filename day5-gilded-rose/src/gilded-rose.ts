@@ -13,7 +13,7 @@ export class Item {
 const AGED_BRIE = 'Aged Brie'
 const BACKSTAGE_PASS = 'Backstage passes to a TAFKAL80ETC concert'
 const SULFURAS = 'Sulfuras, Hand of Ragnaros'
-const CONJURED = 'Conjured Mana Cake'
+const CONJURED_PREFIX = 'Conjured'
 
 // Each kind of item knows how one day changes it
 interface ItemUpdater {
@@ -81,12 +81,11 @@ const updaters: Record<string, ItemUpdater> = {
   [AGED_BRIE]: new AgedBrie(),
   [BACKSTAGE_PASS]: new BackstagePass(),
   [SULFURAS]: new Sulfuras(),
-  [CONJURED]: new Conjured(),
 }
 
 // Any item without a special rule is a normal item
 function updaterFor(name: string): ItemUpdater {
-  if (name.startsWith('Conjured')) {
+  if (name.startsWith(CONJURED_PREFIX)) {
     return new Conjured()
   }
   return updaters[name] ?? new NormalItem()
