@@ -1,0 +1,5 @@
+[
+  { "memberId": "M1", "name": "Asha Rao", "status": "Covered" },
+  { "memberId": "M2", "name": "Ben Ortiz", "status": "Not covered" },
+  { "memberId": "M3", "name": "Chen Wei", "status": "Covered" }
+]

@@ -58,7 +58,7 @@ Served by a tiny local HTTP server started in the tests (Node's `http` module, r
 | File | What it does |
 |---|---|
 | `fixtures/v1/login.html` | Labelled `Username` / `Password` fields and a **Sign in** button. Wrong credentials show an error (`role="alert"`); right ones go to the results page. |
-| `fixtures/v1/results.html` | A table captioned **Results** (Member ID, Name, Status). The rows are **loaded by `fetch('/api/results')`** after the page opens, so the scraper must wait for them. |
+| `fixtures/v1/results.html` | A table captioned **Results** (Member ID, Name, Status). The rows are **loaded by `fetch('/api/results.json')`** after the page opens, so the scraper must wait for them. |
 | `fixtures/v2/…` | Same content, **new layout**: different wrappers and class names, column order changed, an extra column. Labels, roles and header names stay the same. |
 | `fixtures/api/results.json` | The rows the results page fetches. |
 
@@ -80,10 +80,10 @@ scrapeResults(page: Page, baseUrl: string, credentials: { username: string, pass
 - [x] Create the branch `day6-browser-scraper`.
 
 ### Step 1 – Fixtures (version 1) and the local server
-- [ ] Write `fixtures/v1/login.html`, `fixtures/v1/results.html` and `fixtures/api/results.json`.
-- [ ] Write the test helper that serves the fixtures folder on a random port and stops after the tests.
-- [ ] Open the pages once by hand in a browser to check they work.
-- [ ] Commit: `test: add version 1 fixtures and local server`.
+- [x] Write `fixtures/v1/login.html`, `fixtures/v1/results.html` and `fixtures/api/results.json`.
+- [x] Write the test helper that serves the fixtures folder on a random port and stops after the tests.
+- [x] Open the pages once by hand in a browser to check they work.
+- [x] Commit: `test: add version 1 fixtures and local server`.
 
 ### Step 2 – Scraper, test-first (against v1)
 One test at a time, red → green → refactor, commit each.

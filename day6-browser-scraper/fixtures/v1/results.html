@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Member Portal – Results</title>
+</head>
+<body>
+  <h1>Eligibility results</h1>
+  <table>
+    <caption>Results</caption>
+    <thead>
+      <tr><th>Member ID</th><th>Name</th><th>Status</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <p id="status" role="status">Loading…</p>
+  <script>
+    // Rows arrive after the page opens, like a real portal
+    fetch('/api/results.json')
+      .then((response) => {
+        if (!response.ok) throw new Error('HTTP ' + response.status)
+        return response.json()
+      })
+      .then((results) => {
+        const body = document.querySelector('tbody')
+        for (const result of results) {
+          const row = body.insertRow()
+          row.insertCell().textContent = result.memberId
+          row.insertCell().textContent = result.name
+          row.insertCell().textContent = result.status
+        }
+        document.getElementById('status').textContent = results.length + ' results'
+      })
+      .catch(() => {
+        const status = document.getElementById('status')
+        status.textContent = 'Could not load results'
+        status.setAttribute('role', 'alert')
+      })
+  </script>
+</body>
+</html>

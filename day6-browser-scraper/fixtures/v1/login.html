@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Member Portal – Sign in</title>
+</head>
+<body>
+  <h1>Member Portal</h1>
+  <form id="login">
+    <div>
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username">
+    </div>
+    <div>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password">
+    </div>
+    <button type="submit">Sign in</button>
+    <p id="error" role="alert" hidden>Invalid username or password</p>
+  </form>
+  <script>
+    // Fake login: only demo / secret gets in
+    document.getElementById('login').addEventListener('submit', (event) => {
+      event.preventDefault()
+      const username = document.getElementById('username').value
+      const password = document.getElementById('password').value
+      if (username === 'demo' && password === 'secret') {
+        window.location.href = 'results.html'
+      } else {
+        document.getElementById('error').hidden = false
+      }
+    })
+  </script>
+</body>
+</html>
