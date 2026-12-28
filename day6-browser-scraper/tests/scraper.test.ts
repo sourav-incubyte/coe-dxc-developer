@@ -1,0 +1,46 @@
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'vitest'
+import { chromium, type Browser, type BrowserContext, type Page } from 'playwright'
+import { startFixtureServer, type FixtureServer } from './fixtureServer'
+import { scrapeResults } from '../src/scraper'
+
+const VALID_LOGIN = { username: 'demo', password: 'secret' }
+
+let server: FixtureServer
+let browser: Browser
+let context: BrowserContext
+let page: Page
+
+beforeAll(async () => {
+  server = await startFixtureServer()
+  browser = await chromium.launch()
+})
+
+afterAll(async () => {
+  await browser?.close()
+  await server?.close()
+})
+
+// A fresh context per test: no cookies or routes leak between tests
+beforeEach(async () => {
+  context = await browser.newContext()
+  page = await context.newPage()
+})
+
+afterEach(async () => {
+  await context.close()
+})
+
+// Answers the results API with the given rows instead of the fixture file
+async function serveResults(rows: unknown[]) {
+  await page.route('**/api/results.json', route => route.fulfill({ json: rows }))
+}
+
+describe('scrapeResults', () => {
+  test('returns an empty list when the portal has no results', async () => {
+    await serveResults([])
+
+    const results = await scrapeResults(page, `${server.url}/v1`, VALID_LOGIN)
+
+    expect(results).toEqual([])
+  })
+})
