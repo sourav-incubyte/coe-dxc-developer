@@ -15,7 +15,7 @@ export function createHandler(dependencies: HandlerDependencies) {
     const batchItemFailures: SQSBatchItemFailure[] = []
     for (const record of event.Records) {
       try {
-        const request: EligibilityRequest = JSON.parse(record.body)
+        const request = parseRequest(record.body)
         // Already processed (a retry or a duplicate delivery): keep the stored result, skip the payer
         if (await dependencies.store.get(request.requestId) !== undefined) {
           continue
@@ -33,4 +33,14 @@ export function createHandler(dependencies: HandlerDependencies) {
     }
     return { batchItemFailures }
   }
+}
+
+// The body comes from outside the code: check its shape instead of trusting the type
+function parseRequest(body: string): EligibilityRequest {
+  const request = JSON.parse(body)
+  if (typeof request?.requestId !== 'string' || typeof request?.memberId !== 'string'
+      || typeof request?.payerName !== 'string') {
+    throw new Error('Invalid request')
+  }
+  return request
 }
