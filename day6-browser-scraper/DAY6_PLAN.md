@@ -58,7 +58,7 @@ Served by a tiny local HTTP server started in the tests (Node's `http` module, r
 | File | What it does |
 |---|---|
 | `fixtures/v1/login.html` | Labelled `Username` / `Password` fields and a **Sign in** button. Wrong credentials show an error (`role="alert"`); right ones go to the results page. |
-| `fixtures/v1/results.html` | A table captioned **Results** (Member ID, Name, Status). The rows are **loaded by `fetch('/api/results')`** after the page opens, so the scraper must wait for them. |
+| `fixtures/v1/results.html` | A table captioned **Results** (Member ID, Name, Status). The rows are **loaded by `fetch('/api/results.json')`** after the page opens, so the scraper must wait for them. |
 | `fixtures/v2/…` | Same content, **new layout**: different wrappers and class names, column order changed, an extra column. Labels, roles and header names stay the same. |
 | `fixtures/api/results.json` | The rows the results page fetches. |
 
@@ -80,29 +80,29 @@ scrapeResults(page: Page, baseUrl: string, credentials: { username: string, pass
 - [x] Create the branch `day6-browser-scraper`.
 
 ### Step 1 – Fixtures (version 1) and the local server
-- [ ] Write `fixtures/v1/login.html`, `fixtures/v1/results.html` and `fixtures/api/results.json`.
-- [ ] Write the test helper that serves the fixtures folder on a random port and stops after the tests.
-- [ ] Open the pages once by hand in a browser to check they work.
-- [ ] Commit: `test: add version 1 fixtures and local server`.
+- [x] Write `fixtures/v1/login.html`, `fixtures/v1/results.html` and `fixtures/api/results.json`.
+- [x] Write the test helper that serves the fixtures folder on a random port and stops after the tests.
+- [x] Open the pages once by hand in a browser to check they work.
+- [x] Commit: `test: add version 1 fixtures and local server`.
 
 ### Step 2 – Scraper, test-first (against v1)
 One test at a time, red → green → refactor, commit each.
-- [ ] Work through the test list below.
-- [ ] Use only role, label and text locators. No CSS paths, no `nth-child`, no sleeps.
+- [x] Work through the test list below.
+- [x] Use only role, label and text locators. No CSS paths, no `nth-child`, no sleeps.
 
 ### Step 3 – Layout change (v2)
-- [ ] Write the v2 fixtures: new wrappers and classes, reordered columns, an extra column.
-- [ ] Run the **same tests** against both versions (`describe.each(['v1', 'v2'])`).
-- [ ] If v2 is red: improve the **locators** only (e.g. read cells by header name, not by position). The scraper's logic does not change.
+- [x] Write the v2 fixtures: new wrappers and classes, reordered columns, an extra column.
+- [x] Run the **same tests** against both versions (`describe.each(['v1', 'v2'])`).
+- [x] If v2 is red: improve the **locators** only (e.g. read cells by header name, not by position). The scraper's logic does not change.
 - [ ] Note in the PR what broke, if anything, and why.
 
 ### Step 4 – HAR record and replay
-- [ ] Add a `record-har` script: start the local server, run one scrape with `recordHar`, save `fixtures/session.har`.
-- [ ] Write a test that replays it with `routeFromHAR` and **no server running**, and gets the same rows.
-- [ ] Commit the HAR file, so the test is repeatable.
+- [x] Add a `record-har` script: start the local server, run one scrape with `recordHar`, save `fixtures/session.har`.
+- [x] Write a test that replays it with `routeFromHAR` and **no server running**, and gets the same rows.
+- [x] Commit the HAR file, so the test is repeatable.
 
 ### Step 5 – Deliberate breaks
-- [ ] Break the fixtures and the scraper on purpose a few times (like Days 4 and 5) and check a test catches each.
+- [x] Break the fixtures and the scraper on purpose a few times (like Days 4 and 5) and check a test catches each. Results in `MUTATIONS.md`.
 
 ### Step 6 – Pull request
 - [ ] Push the branch as `sourav-incubyte` and open a PR into `main`.
@@ -122,7 +122,8 @@ One test at a time, red → green → refactor, commit each.
 | 1 | Z | No results (empty list from the API) → `[]` |
 | 2 | O | One result → `[{ memberId, name, status }]` |
 | 3 | M | Several results → all rows, in page order |
-| 4 | B | Waits for the rows: the API answer is held back (`page.route`) and released by the test, and the scraper still gets the rows. No real waiting. |
+| 4 | B | Does not return before the results have loaded: the results request is never answered, so a correct scraper times out (0.5 s cap) and a broken one returns `[]`. *First skipped as "already forced by test #2"; brought back after deliberate breaks showed removing the wait went unnoticed (see `MUTATIONS.md`).* |
+| 6b | E | A column it needs is missing (page edited in flight with `route.fetch()`) → throws `Column "Member ID" not found` |
 | 5 | E | Wrong password → throws `Login failed` |
 | 6 | E | Results API fails (500) → throws `Results failed to load` |
 | 7 | I | Same rows from v1 and v2 (Step 3) |

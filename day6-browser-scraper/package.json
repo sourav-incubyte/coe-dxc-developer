@@ -6,11 +6,13 @@
   "scripts": {
     "test": "vitest",
     "typecheck": "tsc --noEmit",
-    "check": "vitest run && tsc --noEmit"
+    "check": "vitest run && tsc --noEmit",
+    "record-har": "tsx scripts/record-har.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "playwright": "^1.66.1",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vitest": "^4.1.12"
   }

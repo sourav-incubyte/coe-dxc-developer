@@ -4,8 +4,9 @@
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "strict": true,
+    "types": ["node"],
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["src", "tests"]
+  "include": ["src", "tests", "scripts"]
 }

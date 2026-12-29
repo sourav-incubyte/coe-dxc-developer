@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Member Portal – Results</title>
+</head>
+<body>
+  <!-- Redesign: new wrappers, no caption, columns reordered, extra Plan column -->
+  <div class="page">
+    <header class="brand"><span class="logo">Member Portal</span></header>
+    <main class="content">
+      <section class="panel">
+        <h2 class="panel__title">Eligibility results</h2>
+        <div class="panel__body">
+          <div class="table-wrap">
+            <table class="grid" aria-label="Results">
+              <thead>
+                <tr><th>Status</th><th>Member ID</th><th>Plan</th><th>Name</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <footer class="panel__footer"><span class="hint" role="status">Loading…</span></footer>
+      </section>
+    </main>
+  </div>
+  <script>
+    // Rows arrive after the page opens, like a real portal
+    const status = document.querySelector('.hint')
+    fetch('/api/results.json')
+      .then((response) => {
+        if (!response.ok) throw new Error('HTTP ' + response.status)
+        return response.json()
+      })
+      .then((results) => {
+        const body = document.querySelector('.grid tbody')
+        for (const result of results) {
+          const row = body.insertRow()
+          row.insertCell().textContent = result.status
+          row.insertCell().textContent = result.memberId
+          row.insertCell().textContent = result.plan ?? 'Standard'
+          row.insertCell().textContent = result.name
+        }
+        status.textContent = results.length + ' results'
+      })
+      .catch(() => {
+        status.textContent = 'Could not load results'
+        status.setAttribute('role', 'alert')
+      })
+  </script>
+</body>
+</html>
