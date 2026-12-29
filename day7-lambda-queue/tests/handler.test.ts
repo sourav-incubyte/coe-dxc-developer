@@ -99,4 +99,18 @@ describe('SQS handler', () => {
     expect(response).toEqual({ batchItemFailures: [] })
     expect(await store.get('r-2')).toBe('covered')
   })
+
+  // The body comes from outside: a missing requestId must not be stored under "undefined"
+  test('reports a message without a requestId, and stores nothing', async () => {
+    const store = new InMemoryResultStore()
+    const save = vi.spyOn(store, 'save')
+    const handler = createHandler({ payers: [new FakePayerClient('Aetna', ['M1'])], store })
+
+    const response = await handler(sqsEvent(
+      message('msg-1', JSON.stringify({ memberId: 'M1', payerName: 'Aetna' })),
+    ))
+
+    expect(response).toEqual({ batchItemFailures: [{ itemIdentifier: 'msg-1' }] })
+    expect(save).not.toHaveBeenCalled()
+  })
 })
