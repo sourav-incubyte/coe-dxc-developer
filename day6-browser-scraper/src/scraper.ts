@@ -16,10 +16,11 @@ export async function scrapeResults(page: Page, baseUrl: string, credentials: Cr
   // Data rows have cells; the header row has column headers
   const table = page.getByRole('table', { name: 'Results' })
   const rows = table.getByRole('row').filter({ has: page.getByRole('cell') })
-  if (await rows.count() === 0) {
-    return []
-  }
 
-  const [memberId, name, status] = await rows.first().getByRole('cell').allTextContents()
-  return [{ memberId, name, status }]
+  const results: MemberResult[] = []
+  for (const row of await rows.all()) {
+    const [memberId, name, status] = await row.getByRole('cell').allTextContents()
+    results.push({ memberId, name, status })
+  }
+  return results
 }
