@@ -38,12 +38,22 @@ async function readRows(page: Page): Promise<MemberResult[]> {
 
   // Pick each cell by its column name, so column order and extra columns don't matter
   const headers = await table.getByRole('columnheader').allTextContents()
+  // A renamed column must fail loudly, not give undefined values
+  const columnIndex = (column: string) => {
+    const index = headers.indexOf(column)
+    if (index === -1) {
+      throw new Error(`Column "${column}" not found`)
+    }
+    return index
+  }
+  const memberIdAt = columnIndex('Member ID')
+  const nameAt = columnIndex('Name')
+  const statusAt = columnIndex('Status')
 
   const results: MemberResult[] = []
   for (const row of await rows.all()) {
     const cells = await row.getByRole('cell').allTextContents()
-    const cell = (column: string) => cells[headers.indexOf(column)]
-    results.push({ memberId: cell('Member ID'), name: cell('Name'), status: cell('Status') })
+    results.push({ memberId: cells[memberIdAt], name: cells[nameAt], status: cells[statusAt] })
   }
   return results
 }
