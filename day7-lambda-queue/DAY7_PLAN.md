@@ -76,7 +76,7 @@ One test at a time, red → green → refactor, commit each.
 - [x] Tests 8–10 from the test list below (#10 dropped – see the test list).
 
 ### Step 3 – Deliberate breaks
-- [ ] Break the handler on purpose (throw instead of reporting, store failures, skip the store lookup, …) and check a test catches each. Record in `MUTATIONS.md`.
+- [x] Break the handler on purpose (throw instead of reporting, store failures, skip the store lookup, …) and check a test catches each. Record in `MUTATIONS.md`.
 
 ### Step 4 – Pull request
 - [ ] Push `main`, push the branch as `sourav-incubyte`, open a PR into `main`.
@@ -102,6 +102,7 @@ One test at a time, red → green → refactor, commit each.
 | 8 | I | Same `requestId` in a later event → stored result kept, payer **not** called again |
 | 9 | B | Same `requestId` twice in **one** batch → payer called once. Passes at once (the loop is sequential); guards against switching to `Promise.all`. |
 | ~~10~~ | B | ~~A failed request is not stored → when it is retried, the payer is called again~~ – **dropped**: test #6 already asserts nothing is stored for a failed request; storing failures would turn #6 red. To be proven in Step 3. |
+| 11 | B | A duplicate followed by a new request → the new one is still stored (added after the `break` break went unnoticed – see `MUTATIONS.md`) |
 | – | S | One idea per test |
 
 ---
