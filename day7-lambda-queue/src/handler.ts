@@ -16,6 +16,10 @@ export function createHandler(dependencies: HandlerDependencies) {
     for (const record of event.Records) {
       try {
         const request: EligibilityRequest = JSON.parse(record.body)
+        // Already processed (a retry or a duplicate delivery): keep the stored result, skip the payer
+        if (await dependencies.store.get(request.requestId) !== undefined) {
+          continue
+        }
         const payer = payersByName.get(request.payerName)
         if (!payer) {
           throw new Error(`Unknown payer: ${request.payerName}`)
