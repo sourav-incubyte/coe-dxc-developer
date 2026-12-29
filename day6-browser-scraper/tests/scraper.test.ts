@@ -23,6 +23,8 @@ afterAll(async () => {
 // A fresh context per test: no cookies or routes leak between tests
 beforeEach(async () => {
   context = await browser.newContext()
+  // Fail fast: a locator that never appears fails in 2 s, inside Vitest's 5 s test timeout
+  context.setDefaultTimeout(2000)
   page = await context.newPage()
 })
 
@@ -63,5 +65,10 @@ describe('scrapeResults', () => {
     const results = await scrapeResults(page, `${server.url}/v1`, VALID_LOGIN)
 
     expect(results).toEqual(rows)
+  })
+
+  test('throws Login failed when the password is wrong', async () => {
+    await expect(scrapeResults(page, `${server.url}/v1`, { username: 'demo', password: 'wrong' }))
+      .rejects.toThrow('Login failed')
   })
 })
