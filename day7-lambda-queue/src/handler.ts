@@ -1,4 +1,4 @@
-import type { SQSBatchResponse, SQSEvent } from 'aws-lambda'
+import type { SQSBatchItemFailure, SQSBatchResponse, SQSEvent } from 'aws-lambda'
 import { check } from './eligibilityService'
 import type { PayerClient } from './payerClient'
 import type { ResultStore } from './resultStore'
@@ -12,13 +12,19 @@ export function createHandler(dependencies: HandlerDependencies) {
   const payersByName = new Map(dependencies.payers.map(payer => [payer.name, payer]))
 
   return async (event: SQSEvent): Promise<SQSBatchResponse> => {
+    const batchItemFailures: SQSBatchItemFailure[] = []
     for (const record of event.Records) {
-      const request: EligibilityRequest = JSON.parse(record.body)
-      // An unknown payer name is not handled yet (test #6)
-      const payer = payersByName.get(request.payerName)!
-      const result = await check(request.memberId, payer)
-      await dependencies.store.save(request.requestId, result)
+      try {
+        const request: EligibilityRequest = JSON.parse(record.body)
+        // An unknown payer name is not handled yet (test #6)
+        const payer = payersByName.get(request.payerName)!
+        const result = await check(request.memberId, payer)
+        await dependencies.store.save(request.requestId, result)
+      } catch {
+        // Report only this message; throwing would make SQS retry the whole batch
+        batchItemFailures.push({ itemIdentifier: record.messageId })
+      }
     }
-    return { batchItemFailures: [] }
+    return { batchItemFailures }
   }
 }
