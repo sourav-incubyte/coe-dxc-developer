@@ -68,6 +68,15 @@ describe.each(['v1', 'v2'])('scrapeResults against the %s layout', (version) => 
     expect(results).toEqual(rows)
   })
 
+  // The results never arrive: a scraper that reads too early returns [] instead of waiting
+  test('does not return before the results have loaded', async () => {
+    await page.route('**/api/results.json', () => {})
+    context.setDefaultTimeout(500)
+
+    await expect(scrapeResults(page, `${server.url}/${version}`, VALID_LOGIN))
+      .rejects.toThrow('Timeout')
+  })
+
   test('throws Login failed when the password is wrong', async () => {
     await expect(scrapeResults(page, `${server.url}/${version}`, { username: 'demo', password: 'wrong' }))
       .rejects.toThrow('Login failed')
