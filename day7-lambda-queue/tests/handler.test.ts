@@ -67,4 +67,21 @@ describe('SQS handler', () => {
     expect(isCovered).toHaveBeenCalledTimes(1)
     expect(await store.get('r-1')).toBe('covered')
   })
+
+  // SQS can deliver the same message twice in one batch
+  test('calls the payer once when the same request appears twice in one batch', async () => {
+    const store = new InMemoryResultStore()
+    const aetna = new FakePayerClient('Aetna', ['M1'])
+    const isCovered = vi.spyOn(aetna, 'isCovered')
+    const body = JSON.stringify({ requestId: 'r-1', memberId: 'M1', payerName: 'Aetna' })
+
+    const response = await createHandler({ payers: [aetna], store })(sqsEvent(
+      message('msg-1', body),
+      message('msg-2', body),
+    ))
+
+    expect(response).toEqual({ batchItemFailures: [] })
+    expect(isCovered).toHaveBeenCalledTimes(1)
+    expect(await store.get('r-1')).toBe('covered')
+  })
 })
