@@ -51,4 +51,17 @@ describe('scrapeResults', () => {
 
     expect(results).toEqual([{ memberId: 'M1', name: 'Asha Rao', status: 'Covered' }])
   })
+
+  test('returns every result in the order the portal shows them', async () => {
+    const rows = [
+      { memberId: 'M1', name: 'Asha Rao', status: 'Covered' },
+      { memberId: 'M2', name: 'Ben Ortiz', status: 'Not covered' },
+      { memberId: 'M3', name: 'Chen Wei', status: 'Covered' },
+    ]
+    await serveResults(rows)
+
+    const results = await scrapeResults(page, `${server.url}/v1`, VALID_LOGIN)
+
+    expect(results).toEqual(rows)
+  })
 })
