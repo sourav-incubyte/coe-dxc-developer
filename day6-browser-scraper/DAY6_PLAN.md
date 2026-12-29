@@ -122,7 +122,7 @@ One test at a time, red → green → refactor, commit each.
 | 1 | Z | No results (empty list from the API) → `[]` |
 | 2 | O | One result → `[{ memberId, name, status }]` |
 | 3 | M | Several results → all rows, in page order |
-| 4 | B | Waits for the rows: the API answer is held back (`page.route`) and released by the test, and the scraper still gets the rows. No real waiting. |
+| ~~4~~ | B | ~~Waits for the rows: the API answer is held back (`page.route`) and released by the test.~~ – **skipped**: the wait was already forced by test #2 (rows always arrive after a `fetch`), so this test could never go red. |
 | 5 | E | Wrong password → throws `Login failed` |
 | 6 | E | Results API fails (500) → throws `Results failed to load` |
 | 7 | I | Same rows from v1 and v2 (Step 3) |
