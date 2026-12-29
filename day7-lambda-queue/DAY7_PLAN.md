@@ -96,9 +96,9 @@ One test at a time, red → green → refactor, commit each.
 | 2 | O | One valid message → result `covered` stored under its `requestId`, no failures |
 | ~~3~~ | M | ~~Several messages → each result stored, no failures~~ – **folded into #4**: the loop already handles every record, so this could not go red; #4 sends several messages and fails if only the first is processed. |
 | 4 | E / M | Three messages, the middle body is not valid JSON → only that message in `batchItemFailures`, the other two still stored |
-| 5 | E | Invalid member ID → reported as a failure |
-| 6 | E | Unknown payer name → reported as a failure |
-| 7 | E | Payer times out (fake timers) → reported as a failure |
+| ~~5~~ | E | ~~Invalid member ID → reported as a failure~~ – **dropped**: `check()` already throws `Invalid Id` (Day 4 tests), and "check() throws → reported" is the same path #6 covers. |
+| 6 | E | Unknown payer name → reported as a failure. Passes at once (it crashed into the `catch`), so committed as `test:` and followed by a refactor to an explicit `Unknown payer` error. |
+| ~~7~~ | E | ~~Payer times out (fake timers) → reported as a failure~~ – **dropped**: the timeout is covered by the Day 4 `check()` tests, and the handler path is the same as #6. |
 | 8 | I | Same `requestId` in a later event → stored result kept, payer **not** called again |
 | 9 | B | Same `requestId` twice in **one** batch → payer called once |
 | 10 | B | A failed request is not stored → when it is retried, the payer is called again |
