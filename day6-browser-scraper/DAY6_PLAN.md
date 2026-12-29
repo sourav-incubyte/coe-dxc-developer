@@ -97,9 +97,9 @@ One test at a time, red → green → refactor, commit each.
 - [ ] Note in the PR what broke, if anything, and why.
 
 ### Step 4 – HAR record and replay
-- [ ] Add a `record-har` script: start the local server, run one scrape with `recordHar`, save `fixtures/session.har`.
-- [ ] Write a test that replays it with `routeFromHAR` and **no server running**, and gets the same rows.
-- [ ] Commit the HAR file, so the test is repeatable.
+- [x] Add a `record-har` script: start the local server, run one scrape with `recordHar`, save `fixtures/session.har`.
+- [x] Write a test that replays it with `routeFromHAR` and **no server running**, and gets the same rows.
+- [x] Commit the HAR file, so the test is repeatable.
 
 ### Step 5 – Deliberate breaks
 - [ ] Break the fixtures and the scraper on purpose a few times (like Days 4 and 5) and check a test catches each.
