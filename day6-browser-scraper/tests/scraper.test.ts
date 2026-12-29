@@ -43,4 +43,12 @@ describe('scrapeResults', () => {
 
     expect(results).toEqual([])
   })
+
+  test('returns the one result the portal shows', async () => {
+    await serveResults([{ memberId: 'M1', name: 'Asha Rao', status: 'Covered' }])
+
+    const results = await scrapeResults(page, `${server.url}/v1`, VALID_LOGIN)
+
+    expect(results).toEqual([{ memberId: 'M1', name: 'Asha Rao', status: 'Covered' }])
+  })
 })
