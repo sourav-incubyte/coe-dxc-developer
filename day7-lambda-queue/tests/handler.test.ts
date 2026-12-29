@@ -39,4 +39,16 @@ describe('SQS handler', () => {
     expect(await store.get('r-1')).toBe('covered')
     expect(await store.get('r-3')).toBe('not covered')
   })
+
+  test('reports a message for a payer it does not know', async () => {
+    const store = new InMemoryResultStore()
+    const handler = createHandler({ payers: [new FakePayerClient('Aetna', ['M1'])], store })
+
+    const response = await handler(sqsEvent(
+      message('msg-1', JSON.stringify({ requestId: 'r-1', memberId: 'M1', payerName: 'Unknown Payer' })),
+    ))
+
+    expect(response).toEqual({ batchItemFailures: [{ itemIdentifier: 'msg-1' }] })
+    expect(await store.get('r-1')).toBeUndefined()
+  })
 })
