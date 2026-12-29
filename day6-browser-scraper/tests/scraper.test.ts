@@ -71,4 +71,11 @@ describe('scrapeResults', () => {
     await expect(scrapeResults(page, `${server.url}/v1`, { username: 'demo', password: 'wrong' }))
       .rejects.toThrow('Login failed')
   })
+
+  test('throws Results failed to load when the results API fails', async () => {
+    await page.route('**/api/results.json', route => route.fulfill({ status: 500 }))
+
+    await expect(scrapeResults(page, `${server.url}/v1`, VALID_LOGIN))
+      .rejects.toThrow('Results failed to load')
+  })
 })
