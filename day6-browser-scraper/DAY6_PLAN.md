@@ -87,8 +87,8 @@ scrapeResults(page: Page, baseUrl: string, credentials: { username: string, pass
 
 ### Step 2 – Scraper, test-first (against v1)
 One test at a time, red → green → refactor, commit each.
-- [ ] Work through the test list below.
-- [ ] Use only role, label and text locators. No CSS paths, no `nth-child`, no sleeps.
+- [x] Work through the test list below.
+- [x] Use only role, label and text locators. No CSS paths, no `nth-child`, no sleeps.
 
 ### Step 3 – Layout change (v2)
 - [ ] Write the v2 fixtures: new wrappers and classes, reordered columns, an extra column.
