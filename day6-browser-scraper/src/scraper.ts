@@ -10,8 +10,13 @@ export async function scrapeResults(page: Page, baseUrl: string, credentials: Cr
   await page.getByLabel('Password').fill(credentials.password)
   await page.getByRole('button', { name: 'Sign in' }).click()
 
-  // Wait until the rows have loaded, not for a fixed time
-  await page.getByRole('status').filter({ hasNotText: 'Loading' }).waitFor()
+  // Wait for the page to settle, not for a fixed time: either the rows loaded or the login was refused
+  const loaded = page.getByRole('status').filter({ hasNotText: 'Loading' })
+  const loginError = page.getByRole('alert')
+  await loaded.or(loginError).waitFor()
+  if (await loginError.isVisible()) {
+    throw new Error('Login failed')
+  }
 
   // Data rows have cells; the header row has column headers
   const table = page.getByRole('table', { name: 'Results' })
