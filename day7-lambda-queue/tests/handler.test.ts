@@ -24,4 +24,19 @@ describe('SQS handler', () => {
     expect(response).toEqual({ batchItemFailures: [] })
     expect(await store.get('r-1')).toBe('covered')
   })
+
+  test('reports a message whose body is not JSON, and still stores the others', async () => {
+    const store = new InMemoryResultStore()
+    const handler = createHandler({ payers: [new FakePayerClient('Aetna', ['M1'])], store })
+
+    const response = await handler(sqsEvent(
+      message('msg-1', JSON.stringify({ requestId: 'r-1', memberId: 'M1', payerName: 'Aetna' })),
+      message('msg-2', 'not json'),
+      message('msg-3', JSON.stringify({ requestId: 'r-3', memberId: 'M3', payerName: 'Aetna' })),
+    ))
+
+    expect(response).toEqual({ batchItemFailures: [{ itemIdentifier: 'msg-2' }] })
+    expect(await store.get('r-1')).toBe('covered')
+    expect(await store.get('r-3')).toBe('not covered')
+  })
 })
