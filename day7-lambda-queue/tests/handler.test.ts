@@ -84,4 +84,19 @@ describe('SQS handler', () => {
     expect(isCovered).toHaveBeenCalledTimes(1)
     expect(await store.get('r-1')).toBe('covered')
   })
+
+  // A duplicate must not end the batch: unreported messages would be deleted without being processed
+  test('keeps processing the rest of the batch after a duplicate', async () => {
+    const store = new InMemoryResultStore()
+    await store.save('r-1', 'covered')
+    const handler = createHandler({ payers: [new FakePayerClient('Aetna', ['M2'])], store })
+
+    const response = await handler(sqsEvent(
+      message('msg-1', JSON.stringify({ requestId: 'r-1', memberId: 'M1', payerName: 'Aetna' })),
+      message('msg-2', JSON.stringify({ requestId: 'r-2', memberId: 'M2', payerName: 'Aetna' })),
+    ))
+
+    expect(response).toEqual({ batchItemFailures: [] })
+    expect(await store.get('r-2')).toBe('covered')
+  })
 })
