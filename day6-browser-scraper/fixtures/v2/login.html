@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Member Portal – Sign in</title>
+</head>
+<body>
+  <!-- Redesign: new wrappers and classes, labels now wrap their inputs -->
+  <div class="page">
+    <header class="brand"><span class="logo">Member Portal</span></header>
+    <main class="card">
+      <form class="form form--login" id="signin-form">
+        <div class="form__row">
+          <label class="form__label">Username
+            <input class="form__input" name="user" autocomplete="username">
+          </label>
+        </div>
+        <div class="form__row">
+          <label class="form__label">Password
+            <input class="form__input" name="pass" type="password" autocomplete="current-password">
+          </label>
+        </div>
+        <div class="form__actions">
+          <button class="btn btn--primary" type="submit">Sign in</button>
+        </div>
+        <div class="form__message" role="alert" hidden>Invalid username or password</div>
+      </form>
+    </main>
+  </div>
+  <script>
+    // Fake login: only demo / secret gets in
+    const form = document.getElementById('signin-form')
+    form.addEventListener('submit', (event) => {
+      event.preventDefault()
+      if (form.user.value === 'demo' && form.pass.value === 'secret') {
+        window.location.href = 'results.html'
+      } else {
+        form.querySelector('[role="alert"]').hidden = false
+      }
+    })
+  </script>
+</body>
+</html>
