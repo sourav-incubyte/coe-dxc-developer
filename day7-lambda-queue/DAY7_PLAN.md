@@ -70,7 +70,7 @@ await store.get('r-1')                     // → 'covered' | 'not covered'
 
 ### Step 1 – Handler and partial batch failures (test-first)
 One test at a time, red → green → refactor, commit each.
-- [ ] Tests 1–7 from the test list below.
+- [x] Tests 1–7 from the test list below (#3, #5, #7 folded or dropped – see the test list).
 
 ### Step 2 – Idempotency (test-first)
 - [ ] Tests 8–10 from the test list below.
