@@ -10,12 +10,16 @@ export async function scrapeResults(page: Page, baseUrl: string, credentials: Cr
   await page.getByLabel('Password').fill(credentials.password)
   await page.getByRole('button', { name: 'Sign in' }).click()
 
-  // Wait for the page to settle, not for a fixed time: either the rows loaded or the login was refused
+  // Wait for the page to settle, not for a fixed time: the rows loaded, or one of the two errors showed
   const loaded = page.getByRole('status').filter({ hasNotText: 'Loading' })
-  const loginError = page.getByRole('alert')
-  await loaded.or(loginError).waitFor()
+  const loginError = page.getByRole('alert').filter({ hasText: 'Invalid username or password' })
+  const resultsError = page.getByRole('alert').filter({ hasText: 'Could not load results' })
+  await loaded.or(loginError).or(resultsError).waitFor()
   if (await loginError.isVisible()) {
     throw new Error('Login failed')
+  }
+  if (await resultsError.isVisible()) {
+    throw new Error('Results failed to load')
   }
 
   // Data rows have cells; the header row has column headers
