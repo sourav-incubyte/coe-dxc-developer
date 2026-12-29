@@ -91,9 +91,9 @@ One test at a time, red → green → refactor, commit each.
 - [x] Use only role, label and text locators. No CSS paths, no `nth-child`, no sleeps.
 
 ### Step 3 – Layout change (v2)
-- [ ] Write the v2 fixtures: new wrappers and classes, reordered columns, an extra column.
-- [ ] Run the **same tests** against both versions (`describe.each(['v1', 'v2'])`).
-- [ ] If v2 is red: improve the **locators** only (e.g. read cells by header name, not by position). The scraper's logic does not change.
+- [x] Write the v2 fixtures: new wrappers and classes, reordered columns, an extra column.
+- [x] Run the **same tests** against both versions (`describe.each(['v1', 'v2'])`).
+- [x] If v2 is red: improve the **locators** only (e.g. read cells by header name, not by position). The scraper's logic does not change.
 - [ ] Note in the PR what broke, if anything, and why.
 
 ### Step 4 – HAR record and replay
