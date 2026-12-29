@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'vitest'
 import { createHandler } from '../src/handler'
+import { FakePayerClient } from './fakePayerClient'
+import { InMemoryResultStore } from './inMemoryResultStore'
+import { message, sqsEvent } from './sqsEvent'
 
 describe('SQS handler', () => {
   test('reports no failures for an event with no records', async () => {
@@ -8,5 +11,17 @@ describe('SQS handler', () => {
     const response = await handler({ Records: [] })
 
     expect(response).toEqual({ batchItemFailures: [] })
+  })
+
+  test('stores the result of one valid request under its requestId', async () => {
+    const store = new InMemoryResultStore()
+    const handler = createHandler({ payers: [new FakePayerClient('Aetna', ['M1'])], store })
+
+    const response = await handler(sqsEvent(
+      message('msg-1', JSON.stringify({ requestId: 'r-1', memberId: 'M1', payerName: 'Aetna' })),
+    ))
+
+    expect(response).toEqual({ batchItemFailures: [] })
+    expect(await store.get('r-1')).toBe('covered')
   })
 })
