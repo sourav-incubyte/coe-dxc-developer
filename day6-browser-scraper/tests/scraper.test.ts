@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'vitest'
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright'
-import { startFixtureServer, type FixtureServer } from './fixtureServer'
+import { HAR_FILE, HAR_PORT, startFixtureServer, type FixtureServer } from './fixtureServer'
 import { scrapeResults } from '../src/scraper'
 
 const VALID_LOGIN = { username: 'demo', password: 'secret' }
@@ -78,5 +78,21 @@ describe.each(['v1', 'v2'])('scrapeResults against the %s layout', (version) => 
 
     await expect(scrapeResults(page, `${server.url}/${version}`, VALID_LOGIN))
       .rejects.toThrow('Results failed to load')
+  })
+})
+
+describe('scrapeResults from a recorded session', () => {
+  // Nothing listens on HAR_PORT: every response comes from the HAR file,
+  // and any request not in the recording is aborted instead of hitting the network
+  test('returns the recorded results with no server running', async () => {
+    await context.routeFromHAR(HAR_FILE, { notFound: 'abort' })
+
+    const results = await scrapeResults(page, `http://127.0.0.1:${HAR_PORT}/v1`, VALID_LOGIN)
+
+    expect(results).toEqual([
+      { memberId: 'M1', name: 'Asha Rao', status: 'Covered' },
+      { memberId: 'M2', name: 'Ben Ortiz', status: 'Not covered' },
+      { memberId: 'M3', name: 'Chen Wei', status: 'Covered' },
+    ])
   })
 })
