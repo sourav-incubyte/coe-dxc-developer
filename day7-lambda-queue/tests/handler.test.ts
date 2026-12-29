@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { createHandler } from '../src/handler'
 import { FakePayerClient } from './fakePayerClient'
 import { InMemoryResultStore } from './inMemoryResultStore'
@@ -50,5 +50,21 @@ describe('SQS handler', () => {
 
     expect(response).toEqual({ batchItemFailures: [{ itemIdentifier: 'msg-1' }] })
     expect(await store.get('r-1')).toBeUndefined()
+  })
+
+  // The store lives outside the Lambda (DynamoDB in real life), so it survives a cold start
+  test('does not call the payer again for a request it already processed, even after a cold start', async () => {
+    const store = new InMemoryResultStore()
+    const aetna = new FakePayerClient('Aetna', ['M1'])
+    const isCovered = vi.spyOn(aetna, 'isCovered')
+    const request = message('msg-1', JSON.stringify({ requestId: 'r-1', memberId: 'M1', payerName: 'Aetna' }))
+
+    await createHandler({ payers: [aetna], store })(sqsEvent(request))
+    // Delivered again, to a new Lambda instance
+    const response = await createHandler({ payers: [aetna], store })(sqsEvent(request))
+
+    expect(response).toEqual({ batchItemFailures: [] })
+    expect(isCovered).toHaveBeenCalledTimes(1)
+    expect(await store.get('r-1')).toBe('covered')
   })
 })
