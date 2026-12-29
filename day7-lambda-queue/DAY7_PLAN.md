@@ -70,13 +70,13 @@ await store.get('r-1')                     // → 'covered' | 'not covered'
 
 ### Step 1 – Handler and partial batch failures (test-first)
 One test at a time, red → green → refactor, commit each.
-- [ ] Tests 1–7 from the test list below.
+- [x] Tests 1–7 from the test list below (#3, #5, #7 folded or dropped – see the test list).
 
 ### Step 2 – Idempotency (test-first)
-- [ ] Tests 8–10 from the test list below.
+- [x] Tests 8–10 from the test list below (#10 dropped – see the test list).
 
 ### Step 3 – Deliberate breaks
-- [ ] Break the handler on purpose (throw instead of reporting, store failures, skip the store lookup, …) and check a test catches each. Record in `MUTATIONS.md`.
+- [x] Break the handler on purpose (throw instead of reporting, store failures, skip the store lookup, …) and check a test catches each. Record in `MUTATIONS.md`.
 
 ### Step 4 – Pull request
 - [ ] Push `main`, push the branch as `sourav-incubyte`, open a PR into `main`.
@@ -94,14 +94,15 @@ One test at a time, red → green → refactor, commit each.
 |---|---|---|
 | 1 | Z | An event with no records → `{ batchItemFailures: [] }` |
 | 2 | O | One valid message → result `covered` stored under its `requestId`, no failures |
-| 3 | M | Several messages → each result stored, no failures |
-| 4 | E | Body is not valid JSON → that message in `batchItemFailures`, the others still stored |
-| 5 | E | Invalid member ID → reported as a failure |
-| 6 | E | Unknown payer name → reported as a failure |
-| 7 | E | Payer times out (fake timers) → reported as a failure |
+| ~~3~~ | M | ~~Several messages → each result stored, no failures~~ – **folded into #4**: the loop already handles every record, so this could not go red; #4 sends several messages and fails if only the first is processed. |
+| 4 | E / M | Three messages, the middle body is not valid JSON → only that message in `batchItemFailures`, the other two still stored |
+| ~~5~~ | E | ~~Invalid member ID → reported as a failure~~ – **dropped**: `check()` already throws `Invalid Id` (Day 4 tests), and "check() throws → reported" is the same path #6 covers. |
+| 6 | E | Unknown payer name → reported as a failure. Passes at once (it crashed into the `catch`), so committed as `test:` and followed by a refactor to an explicit `Unknown payer` error. |
+| ~~7~~ | E | ~~Payer times out (fake timers) → reported as a failure~~ – **dropped**: the timeout is covered by the Day 4 `check()` tests, and the handler path is the same as #6. |
 | 8 | I | Same `requestId` in a later event → stored result kept, payer **not** called again |
-| 9 | B | Same `requestId` twice in **one** batch → payer called once |
-| 10 | B | A failed request is not stored → when it is retried, the payer is called again |
+| 9 | B | Same `requestId` twice in **one** batch → payer called once. Passes at once (the loop is sequential); guards against switching to `Promise.all`. |
+| ~~10~~ | B | ~~A failed request is not stored → when it is retried, the payer is called again~~ – **dropped**: test #6 already asserts nothing is stored for a failed request; storing failures would turn #6 red. To be proven in Step 3. |
+| 11 | B | A duplicate followed by a new request → the new one is still stored (added after the `break` break went unnoticed – see `MUTATIONS.md`) |
 | – | S | One idea per test |
 
 ---
