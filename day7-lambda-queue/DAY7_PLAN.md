@@ -94,8 +94,8 @@ One test at a time, red → green → refactor, commit each.
 |---|---|---|
 | 1 | Z | An event with no records → `{ batchItemFailures: [] }` |
 | 2 | O | One valid message → result `covered` stored under its `requestId`, no failures |
-| 3 | M | Several messages → each result stored, no failures |
-| 4 | E | Body is not valid JSON → that message in `batchItemFailures`, the others still stored |
+| ~~3~~ | M | ~~Several messages → each result stored, no failures~~ – **folded into #4**: the loop already handles every record, so this could not go red; #4 sends several messages and fails if only the first is processed. |
+| 4 | E / M | Three messages, the middle body is not valid JSON → only that message in `batchItemFailures`, the other two still stored |
 | 5 | E | Invalid member ID → reported as a failure |
 | 6 | E | Unknown payer name → reported as a failure |
 | 7 | E | Payer times out (fake timers) → reported as a failure |
