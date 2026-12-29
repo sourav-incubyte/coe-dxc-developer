@@ -102,7 +102,7 @@ One test at a time, red → green → refactor, commit each.
 - [x] Commit the HAR file, so the test is repeatable.
 
 ### Step 5 – Deliberate breaks
-- [ ] Break the fixtures and the scraper on purpose a few times (like Days 4 and 5) and check a test catches each.
+- [x] Break the fixtures and the scraper on purpose a few times (like Days 4 and 5) and check a test catches each. Results in `MUTATIONS.md`.
 
 ### Step 6 – Pull request
 - [ ] Push the branch as `sourav-incubyte` and open a PR into `main`.
@@ -122,7 +122,8 @@ One test at a time, red → green → refactor, commit each.
 | 1 | Z | No results (empty list from the API) → `[]` |
 | 2 | O | One result → `[{ memberId, name, status }]` |
 | 3 | M | Several results → all rows, in page order |
-| ~~4~~ | B | ~~Waits for the rows: the API answer is held back (`page.route`) and released by the test.~~ – **skipped**: the wait was already forced by test #2 (rows always arrive after a `fetch`), so this test could never go red. |
+| 4 | B | Does not return before the results have loaded: the results request is never answered, so a correct scraper times out (0.5 s cap) and a broken one returns `[]`. *First skipped as "already forced by test #2"; brought back after deliberate breaks showed removing the wait went unnoticed (see `MUTATIONS.md`).* |
+| 6b | E | A column it needs is missing (page edited in flight with `route.fetch()`) → throws `Column "Member ID" not found` |
 | 5 | E | Wrong password → throws `Login failed` |
 | 6 | E | Results API fails (500) → throws `Results failed to load` |
 | 7 | I | Same rows from v1 and v2 (Step 3) |
