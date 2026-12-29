@@ -5,5 +5,21 @@ export type Credentials = { username: string, password: string }
 export type MemberResult = { memberId: string, name: string, status: string }
 
 export async function scrapeResults(page: Page, baseUrl: string, credentials: Credentials): Promise<MemberResult[]> {
-  return []
+  await page.goto(`${baseUrl}/login.html`)
+  await page.getByLabel('Username').fill(credentials.username)
+  await page.getByLabel('Password').fill(credentials.password)
+  await page.getByRole('button', { name: 'Sign in' }).click()
+
+  // Wait until the rows have loaded, not for a fixed time
+  await page.getByRole('status').filter({ hasNotText: 'Loading' }).waitFor()
+
+  // Data rows have cells; the header row has column headers
+  const table = page.getByRole('table', { name: 'Results' })
+  const rows = table.getByRole('row').filter({ has: page.getByRole('cell') })
+  if (await rows.count() === 0) {
+    return []
+  }
+
+  const [memberId, name, status] = await rows.first().getByRole('cell').allTextContents()
+  return [{ memberId, name, status }]
 }
