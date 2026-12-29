@@ -6,7 +6,7 @@ import { message, sqsEvent } from './sqsEvent'
 
 describe('SQS handler', () => {
   test('reports no failures for an event with no records', async () => {
-    const handler = createHandler({ payers: [] })
+    const handler = createHandler({ payers: [], store: new InMemoryResultStore() })
 
     const response = await handler({ Records: [] })
 
