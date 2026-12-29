@@ -37,11 +37,12 @@ async function serveResults(rows: unknown[]) {
   await page.route('**/api/results.json', route => route.fulfill({ json: rows }))
 }
 
-describe('scrapeResults', () => {
+// The same tests run against both layouts: a redesign must not break the scraper
+describe.each(['v1', 'v2'])('scrapeResults against the %s layout', (version) => {
   test('returns an empty list when the portal has no results', async () => {
     await serveResults([])
 
-    const results = await scrapeResults(page, `${server.url}/v1`, VALID_LOGIN)
+    const results = await scrapeResults(page, `${server.url}/${version}`, VALID_LOGIN)
 
     expect(results).toEqual([])
   })
@@ -49,7 +50,7 @@ describe('scrapeResults', () => {
   test('returns the one result the portal shows', async () => {
     await serveResults([{ memberId: 'M1', name: 'Asha Rao', status: 'Covered' }])
 
-    const results = await scrapeResults(page, `${server.url}/v1`, VALID_LOGIN)
+    const results = await scrapeResults(page, `${server.url}/${version}`, VALID_LOGIN)
 
     expect(results).toEqual([{ memberId: 'M1', name: 'Asha Rao', status: 'Covered' }])
   })
@@ -62,20 +63,20 @@ describe('scrapeResults', () => {
     ]
     await serveResults(rows)
 
-    const results = await scrapeResults(page, `${server.url}/v1`, VALID_LOGIN)
+    const results = await scrapeResults(page, `${server.url}/${version}`, VALID_LOGIN)
 
     expect(results).toEqual(rows)
   })
 
   test('throws Login failed when the password is wrong', async () => {
-    await expect(scrapeResults(page, `${server.url}/v1`, { username: 'demo', password: 'wrong' }))
+    await expect(scrapeResults(page, `${server.url}/${version}`, { username: 'demo', password: 'wrong' }))
       .rejects.toThrow('Login failed')
   })
 
   test('throws Results failed to load when the results API fails', async () => {
     await page.route('**/api/results.json', route => route.fulfill({ status: 500 }))
 
-    await expect(scrapeResults(page, `${server.url}/v1`, VALID_LOGIN))
+    await expect(scrapeResults(page, `${server.url}/${version}`, VALID_LOGIN))
       .rejects.toThrow('Results failed to load')
   })
 })
