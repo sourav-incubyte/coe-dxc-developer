@@ -16,8 +16,10 @@ export function createHandler(dependencies: HandlerDependencies) {
     for (const record of event.Records) {
       try {
         const request: EligibilityRequest = JSON.parse(record.body)
-        // An unknown payer name is not handled yet (test #6)
-        const payer = payersByName.get(request.payerName)!
+        const payer = payersByName.get(request.payerName)
+        if (!payer) {
+          throw new Error(`Unknown payer: ${request.payerName}`)
+        }
         const result = await check(request.memberId, payer)
         await dependencies.store.save(request.requestId, result)
       } catch {
