@@ -73,7 +73,7 @@ One test at a time, red → green → refactor, commit each.
 - [x] Tests 1–7 from the test list below (#3, #5, #7 folded or dropped – see the test list).
 
 ### Step 2 – Idempotency (test-first)
-- [ ] Tests 8–10 from the test list below.
+- [x] Tests 8–10 from the test list below (#10 dropped – see the test list).
 
 ### Step 3 – Deliberate breaks
 - [ ] Break the handler on purpose (throw instead of reporting, store failures, skip the store lookup, …) and check a test catches each. Record in `MUTATIONS.md`.
@@ -100,8 +100,8 @@ One test at a time, red → green → refactor, commit each.
 | 6 | E | Unknown payer name → reported as a failure. Passes at once (it crashed into the `catch`), so committed as `test:` and followed by a refactor to an explicit `Unknown payer` error. |
 | ~~7~~ | E | ~~Payer times out (fake timers) → reported as a failure~~ – **dropped**: the timeout is covered by the Day 4 `check()` tests, and the handler path is the same as #6. |
 | 8 | I | Same `requestId` in a later event → stored result kept, payer **not** called again |
-| 9 | B | Same `requestId` twice in **one** batch → payer called once |
-| 10 | B | A failed request is not stored → when it is retried, the payer is called again |
+| 9 | B | Same `requestId` twice in **one** batch → payer called once. Passes at once (the loop is sequential); guards against switching to `Promise.all`. |
+| ~~10~~ | B | ~~A failed request is not stored → when it is retried, the payer is called again~~ – **dropped**: test #6 already asserts nothing is stored for a failed request; storing failures would turn #6 red. To be proven in Step 3. |
 | – | S | One idea per test |
 
 ---
