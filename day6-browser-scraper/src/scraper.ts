@@ -36,10 +36,14 @@ async function readRows(page: Page): Promise<MemberResult[]> {
   const table = page.getByRole('table', { name: 'Results' })
   const rows = table.getByRole('row').filter({ has: page.getByRole('cell') })
 
+  // Pick each cell by its column name, so column order and extra columns don't matter
+  const headers = await table.getByRole('columnheader').allTextContents()
+
   const results: MemberResult[] = []
   for (const row of await rows.all()) {
-    const [memberId, name, status] = await row.getByRole('cell').allTextContents()
-    results.push({ memberId, name, status })
+    const cells = await row.getByRole('cell').allTextContents()
+    const cell = (column: string) => cells[headers.indexOf(column)]
+    results.push({ memberId: cell('Member ID'), name: cell('Name'), status: cell('Status') })
   }
   return results
 }
