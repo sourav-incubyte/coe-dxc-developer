@@ -77,6 +77,18 @@ describe.each(['v1', 'v2'])('scrapeResults against the %s layout', (version) => 
       .rejects.toThrow('Timeout')
   })
 
+  // The portal renames a column: the real page is fetched and edited on its way to the browser
+  test('throws when a column it needs is missing', async () => {
+    await page.route('**/results.html', async route => {
+      const response = await route.fetch()
+      const body = (await response.text()).replace('<th>Member ID</th>', '<th>Member #</th>')
+      await route.fulfill({ response, body })
+    })
+
+    await expect(scrapeResults(page, `${server.url}/${version}`, VALID_LOGIN))
+      .rejects.toThrow('Column "Member ID" not found')
+  })
+
   test('throws Login failed when the password is wrong', async () => {
     await expect(scrapeResults(page, `${server.url}/${version}`, { username: 'demo', password: 'wrong' }))
       .rejects.toThrow('Login failed')
